@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "Nghề nghiệp | Unifarm",
   description:
     "Văn hoá & con đường nghề nghiệp tại Unifarm — nông nghiệp hiện đại cần những con người hiện đại, với hai lộ trình phát triển bình đẳng: quản lý và chuyên môn.",
+  alternates: { canonical: "/tuyen-dung/nghe-nghiep" },
 };
 
 export default function NgheNghiepPage() {

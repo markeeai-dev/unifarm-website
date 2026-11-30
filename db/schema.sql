@@ -19,6 +19,13 @@ ALTER TABLE IF EXISTS products ADD COLUMN IF NOT EXISTS packaging TEXT DEFAULT '
 ALTER TABLE IF EXISTS products ADD COLUMN IF NOT EXISTS storage TEXT DEFAULT '';
 ALTER TABLE IF EXISTS products ADD COLUMN IF NOT EXISTS supply_status TEXT DEFAULT '';
 
+-- Slug cho URL trang chi tiết sản phẩm (/san-pham/[slug]), để Google index
+-- được từng sản phẩm riêng — giống cơ chế `slug` của blog_posts. Cột thêm
+-- dạng TEXT thường (không UNIQUE ngay) vì bảng products đã có dữ liệu cũ
+-- chưa có slug; scripts/migrate.mjs sẽ tự điền slug cho các dòng cũ rồi mới
+-- tạo unique index — xem hàm backfillProductSlugs() ở đó.
+ALTER TABLE IF EXISTS products ADD COLUMN IF NOT EXISTS slug TEXT DEFAULT '';
+
 -- ============================================================
 -- Unifarm — Blog Schema (Neon Postgres)
 -- ============================================================
@@ -82,6 +89,7 @@ CREATE TABLE IF NOT EXISTS products (
   packaging     TEXT        DEFAULT '',
   storage       TEXT        DEFAULT '',
   supply_status TEXT        DEFAULT '',
+  slug          TEXT        DEFAULT '',
   translations  JSONB       DEFAULT '{}',
   sort_order    INTEGER     DEFAULT 0,
   created_at    TIMESTAMPTZ DEFAULT now(),

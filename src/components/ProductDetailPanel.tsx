@@ -122,6 +122,7 @@ export function ProductImage({
   height = 480,
   sizes = '220px',
   priority = false,
+  unoptimized = false,
 }: {
   src?: string;
   alt: string;
@@ -132,6 +133,11 @@ export function ProductImage({
   height?: number;
   sizes?: string;
   priority?: boolean;
+  /** Bỏ qua bộ tối ưu ảnh của Next (resize/nén) — chỉ dùng cho ảnh lớn ở
+   * khung xem chính, nơi file gốc nặng dễ khiến bộ tối ưu time-out ở dev
+   * (mạng VPN chậm) và trả về ảnh vỡ. Lưới nhiều ảnh nhỏ KHÔNG nên bật vì
+   * sẽ tải thẳng file gốc 1-3MB thay vì bản đã resize, rất chậm. */
+  unoptimized?: boolean;
 }) {
   const [broken, setBroken] = useState(false);
 
@@ -151,6 +157,7 @@ export function ProductImage({
       height={height}
       sizes={sizes}
       priority={priority}
+      unoptimized={unoptimized}
       className={className}
       style={style}
       onError={() => setBroken(true)}
@@ -187,6 +194,7 @@ export function ProductGallery({ product }: { product: Pick<Product, 'gallery' |
           height={500}
           sizes="(max-width: 640px) 90vw, 560px"
           priority
+          unoptimized={process.env.NODE_ENV !== 'production'}
         />
       </div>
       <div className="flex items-center gap-3">

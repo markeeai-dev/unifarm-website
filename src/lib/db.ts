@@ -56,6 +56,7 @@ export type SpecField = { label: string; value: string };
 
 export type Product = {
   id: string;
+  slug: string;
   name: string;
   price: number;
   category: "fresh" | "seedling" | "processed";

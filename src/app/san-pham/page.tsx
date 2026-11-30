@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "Sản phẩm | Unifarm",
   description:
     "Sản phẩm Unifarm: trái cây tươi, cây giống nuôi cấy mô và sản phẩm chế biến đạt tiêu chuẩn xuất khẩu — sản xuất từ vùng trồng công nghệ cao, kiểm soát chất lượng nghiêm ngặt.",
+  alternates: { canonical: "/san-pham" },
 };
 
 // Sản phẩm thêm/sửa/xoá trong admin cần hiện lên trang này mà không phải

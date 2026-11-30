@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   title: "Unifarm | Nông nghiệp công nghệ cao Việt Nam",
   description:
     "Thành lập từ năm 2009, Unifarm là hệ sinh thái nông nghiệp công nghệ cao tại Việt Nam — từ nghiên cứu giống, canh tác bền vững, chế biến quy mô lớn đến phân phối nông sản sạch ra thị trường.",
+  alternates: { canonical: "/" },
 };
 
 export default function Home() {

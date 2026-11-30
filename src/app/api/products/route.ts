@@ -1,10 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { after } from "next/server";
+import { randomUUID } from "crypto";
 import { sql } from "@/lib/db";
 import { isAdminAuthed } from "@/lib/admin-auth";
 import { translateEntity, type EntitySpec } from "@/lib/translate-content";
 
 const VALID_CATEGORIES = ["fresh", "seedling", "processed"];
+
+// Giống slugify() ở src/app/api/blogs/route.ts — tạo 1 lần khi tạo sản phẩm,
+// không đổi khi sửa sau này (giữ URL /san-pham/[slug] ổn định cho SEO).
+function slugify(name: string) {
+  return (
+    name
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "") || "san-pham"
+  );
+}
 
 const PRODUCT_TRANSLATE_SPEC: EntitySpec = {
   name: { kind: "string" },
@@ -65,11 +80,15 @@ export async function POST(req: NextRequest) {
     sortOrder = Number(rows[0].next);
   }
 
+  let slug = slugify(name);
+  const existingSlug = await sql`SELECT id FROM products WHERE slug = ${slug}`;
+  if (existingSlug.length > 0) slug = `${slug}-${randomUUID().slice(0, 6)}`;
+
   const rows = await sql`
     INSERT INTO products
-      (name, price, category, type, image, gallery, subtitle, standard, description, specs, commitments, origin, season, packaging, storage, supply_status, translations, sort_order)
+      (slug, name, price, category, type, image, gallery, subtitle, standard, description, specs, commitments, origin, season, packaging, storage, supply_status, translations, sort_order)
     VALUES
-      (${name}, ${price || 0}, ${category}, ${type || "other"}, ${image || ""},
+      (${slug}, ${name}, ${price || 0}, ${category}, ${type || "other"}, ${image || ""},
        ${JSON.stringify(gallery || [])}::jsonb, ${subtitle || ""}, ${standard || ""},
        ${description || ""}, ${JSON.stringify(specs || [])}::jsonb,
        ${JSON.stringify(commitments || [])}::jsonb, ${origin || ""}, ${season || ""},

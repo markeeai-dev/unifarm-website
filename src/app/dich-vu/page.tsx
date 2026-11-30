@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Dịch vụ | Unifarm",
   description:
     "Nông sản xanh — từ vùng trồng đến giá trị bền vững. Hành trình vùng trồng, chế biến, gia tăng giá trị và chuyển giao công nghệ cao của Unifarm trên bản đồ nông nghiệp Việt Nam.",
+  alternates: { canonical: "/dich-vu" },
 };
 
 export default function DichVuPage() {

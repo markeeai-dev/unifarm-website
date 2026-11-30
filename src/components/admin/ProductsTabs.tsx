@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ImageOff, Pencil, Trash2, Loader2, ShieldCheck, Languages } from "lucide-react";
+import { ImageOff, Pencil, Trash2, Loader2, ShieldCheck, Languages, ExternalLink } from "lucide-react";
 import type { Product } from "@/lib/db";
 import { SearchInput, EmptyState } from "@/components/admin/ui";
 import { CATEGORIES, getCertBadge } from "@/components/ProductDetailPanel";
@@ -105,6 +105,15 @@ function ProductCard({
 
         {/* Hover actions */}
         <div className="absolute inset-0 flex items-center justify-center gap-2.5 bg-black/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          <Link
+            href={`/san-pham/${product.slug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Xem trang chi tiết"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-[#06301B] shadow-sm transition-colors hover:bg-[#f2f9ee]"
+          >
+            <ExternalLink size={13} /> Xem
+          </Link>
           <Link
             href={`/admin/products/${product.id}/edit`}
             className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-[#06301B] shadow-sm transition-colors hover:bg-[#f2f9ee]"

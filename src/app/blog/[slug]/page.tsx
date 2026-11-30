@@ -5,6 +5,7 @@ import SocialFloat from "@/components/Socialfloat";
 import ScrollToTopButton from "@/components/Scrolltotopbutton";
 import BlogDetailClient from "@/components/blog/Blogdetailclient";
 import { sql, type BlogPost } from "@/lib/db";
+import { siteConfig } from "@/config/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: `${post.title} | Unifarm Blog`,
     description: post.excerpt || undefined,
+    alternates: { canonical: `/blog/${post.slug}` },
   };
 }
 
@@ -48,8 +50,24 @@ export default async function BlogDetailPage({ params }: Params) {
 
   sql`UPDATE blog_posts SET view_count = view_count + 1 WHERE id = ${post.id}`.catch(() => {});
 
+  // JSON-LD giúp Google hiểu đây là bài viết (ngày đăng, tác giả...) khi index
+  // — không bắt buộc nhưng tăng cơ hội hiện rich result trên kết quả tìm kiếm.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt || undefined,
+    image: post.cover_image ? [post.cover_image] : undefined,
+    datePublished: post.published_at ?? post.created_at,
+    dateModified: post.updated_at,
+    author: { "@type": "Organization", name: siteConfig.name },
+    publisher: { "@type": "Organization", name: siteConfig.name },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${siteConfig.url}/blog/${post.slug}` },
+  };
+
   return (
     <div className="flex flex-1 flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SocialFloat />
       <ScrollToTopButton />
       <main className="flex-1">

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "Nhà Máy Chế Biến | Dự Án & Hợp Tác | Unifarm",
   description:
     "Tổ hợp chế biến sâu chuối và dưa hấu của Unifarm, vận hành theo dây chuyền cấp đông IQF khép kín — từ vùng trồng tập trung đến thị trường xuất khẩu.",
+  alternates: { canonical: "/du-an-hop-tac/nha-may-che-bien" },
 };
 
 export default function NhaMayCheBienPage() {

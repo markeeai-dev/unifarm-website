@@ -33,5 +33,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...postEntries];
+  const products = (await sql`
+    SELECT slug, updated_at FROM products ORDER BY sort_order ASC, created_at ASC
+  `) as { slug: string; updated_at: string }[];
+
+  const productEntries: MetadataRoute.Sitemap = products.map((p) => ({
+    url: `${siteConfig.url}/san-pham/${p.slug}`,
+    lastModified: new Date(p.updated_at),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticEntries, ...postEntries, ...productEntries];
 }

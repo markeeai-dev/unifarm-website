@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Hệ thống phân phối | Unifarm",
   description:
     "Danh sách cửa hàng phân phối nông sản Unifarm — tìm cửa hàng gần bạn nhất theo tỉnh/thành và quận/huyện.",
+  alternates: { canonical: "/he-thong-phan-phoi" },
 };
 
 // Cửa hàng thêm/sửa/xoá trong admin cần hiện lên trang này mà không phải

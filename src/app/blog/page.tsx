@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Blog | Unifarm",
   description:
     "Câu chuyện nông nghiệp công nghệ cao, kiến thức nông sản và cập nhật mới nhất từ Unifarm.",
+  alternates: { canonical: "/blog" },
 };
 
 export const revalidate = 60;

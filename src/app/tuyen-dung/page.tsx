@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "Tuyển dụng | Unifarm",
   description:
     "Gia nhập Unifarm — hệ sinh thái nông nghiệp công nghệ cao. Xem các vị trí đang tuyển, quy trình tuyển dụng và quyền lợi khi trở thành một phần của đội ngũ.",
+  alternates: { canonical: "/tuyen-dung" },
 };
 
 // Tin tuyển dụng thêm/sửa/xoá trong admin cần hiện lên trang này mà không

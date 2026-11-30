@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Dự Án & Hợp Tác | Unifarm",
   description:
     "Hệ thống nông trường công nghệ cao và chuỗi giá trị khép kín của Unifarm — vùng trồng tập trung 1.694+ ha, tổ hợp chế biến sâu và dịch vụ chuyển giao kỹ thuật cho nhà nông. Cùng Unifarm bắt đầu dự án hợp tác nông nghiệp.",
+  alternates: { canonical: "/du-an-hop-tac" },
 };
 
 export default function DuAnHopTacPage() {

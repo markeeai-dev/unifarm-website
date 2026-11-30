@@ -157,6 +157,21 @@ export default function ProductForm({ product }: { product?: Product }) {
       <Card icon={<Info size={18} strokeWidth={2} />} title="Thông tin cơ bản">
         <Field label="Tên sản phẩm">
           <input required value={values.name} onChange={(e) => set("name", e.target.value)} className={inputClass} />
+          {product ? (
+            <p className="mt-1.5 text-xs text-gray-400">
+              Đường dẫn:{" "}
+              <a
+                href={`/san-pham/${product.slug}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[#06301B]/70 underline hover:text-[#006400]"
+              >
+                /san-pham/{product.slug}
+              </a>
+            </p>
+          ) : (
+            <p className="mt-1.5 text-xs text-gray-400">Đường dẫn (slug) sẽ được tự động tạo từ tên sản phẩm.</p>
+          )}
         </Field>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
