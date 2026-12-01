@@ -306,15 +306,20 @@ export default function ProductsShowcase({ products }: { products: Product[] }) 
           </h2>
         </div>
 
-        {/* Category tabs */}
+        {/* Category tabs — link thật tới /san-pham/danh-muc/[id] (bắt buộc có
+            trong source theo quy tắc SEO nội bộ), nhưng bấm vẫn chỉ lọc tại
+            chỗ bằng JS như cũ (preventDefault), không đổi giao diện/hành vi. */}
         <div className="mb-8 flex flex-wrap justify-center gap-x-6 gap-y-2 border-b border-neutral-200 pb-4 sm:mb-10 sm:gap-x-10">
           {CATEGORIES.map((c) => {
             const isActive = c.id === activeCat;
             return (
-              <button
+              <Link
                 key={c.id}
-                type="button"
-                onClick={() => setActiveCat(c.id)}
+                href={c.id === 'all' ? '/san-pham' : `/san-pham/danh-muc/${c.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveCat(c.id);
+                }}
                 className={`whitespace-nowrap border-b-2 pb-1 text-sm font-semibold transition-all duration-300 ${
                   isActive
                     ? 'border-[#006400] text-[#006400]'
@@ -322,7 +327,7 @@ export default function ProductsShowcase({ products }: { products: Product[] }) 
                 }`}
               >
                 {t(c.label)}
-              </button>
+              </Link>
             );
           })}
         </div>

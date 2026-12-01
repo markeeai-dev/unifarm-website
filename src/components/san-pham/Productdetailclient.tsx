@@ -92,6 +92,17 @@ export default function ProductDetailClient({ product, related }: { product: Pro
           >
             <ArrowLeft className="h-4 w-4" /> {t("Sản phẩm")}
           </Link>
+          {categoryLabel && product.category && (
+            <>
+              <span className="text-neutral-300">/</span>
+              <Link
+                href={`/san-pham/danh-muc/${product.category}`}
+                className="whitespace-nowrap font-bold text-[#006400] transition-colors hover:text-[#00520a] hover:underline"
+              >
+                {categoryLabel}
+              </Link>
+            </>
+          )}
           <span className="text-neutral-300">/</span>
           <span className="max-w-[220px] truncate text-neutral-400 sm:max-w-[420px]">{translated.name}</span>
         </div>
@@ -211,7 +222,17 @@ export default function ProductDetailClient({ product, related }: { product: Pro
               </div>
               <div className="h-px flex-1 bg-gradient-to-r from-[#006400]/25 to-transparent" />
             </div>
-            <h2 className="uppercase mb-6 text-xl font-black text-neutral-900 sm:text-2xl">{t("Sản phẩm cùng danh mục")}</h2>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="uppercase text-xl font-black text-neutral-900 sm:text-2xl">{t("Sản phẩm cùng danh mục")}</h2>
+              {categoryLabel && product.category && (
+                <Link
+                  href={`/san-pham/danh-muc/${product.category}`}
+                  className="text-sm font-bold text-[#006400] transition-colors hover:text-[#00520a] hover:underline"
+                >
+                  {t("Xem tất cả")} {categoryLabel} →
+                </Link>
+              )}
+            </div>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
               {related.map((r) => {
                 const rName = tr(r.translations, "name", r.name);

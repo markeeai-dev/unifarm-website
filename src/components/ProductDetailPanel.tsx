@@ -4,6 +4,9 @@ import { useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { ImageOff } from 'lucide-react';
 import type { Product } from '@/lib/db';
+import { CATEGORIES, type Category } from '@/lib/categories';
+
+export { CATEGORIES, type Category };
 
 /**
  * Phần hiển thị chi tiết sản phẩm dùng chung giữa trang công khai
@@ -11,15 +14,6 @@ import type { Product } from '@/lib/db';
  * xem trước trực tiếp trong trang admin thêm/sửa sản phẩm — CÙNG một
  * component nên hai nơi luôn hiển thị giống hệt nhau, không thể lệch.
  */
-
-export type Category = { id: string; label: string };
-
-export const CATEGORIES: Category[] = [
-  { id: 'all', label: 'Tất cả sản phẩm' },
-  { id: 'fresh', label: 'Trái cây tươi' },
-  { id: 'seedling', label: 'Cây giống nuôi cấy mô' },
-  { id: 'processed', label: 'Sản phẩm chế biến' },
-];
 
 function ShieldCheckIcon({ className = 'h-5 w-5' }: { className?: string }) {
   return (
