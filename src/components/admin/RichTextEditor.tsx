@@ -905,7 +905,10 @@ function Toolbar({ editor, uploadUrl, accentColor }: { editor: Editor; uploadUrl
           <DropItem onClick={() => editor.chain().focus().setParagraph().run()} active={editor.isActive("paragraph")}>
             <span style={{ fontSize: 14 }}>Đoạn văn</span>
           </DropItem>
-          {([1, 2, 3, 4] as const).map((n) => (
+          {/* Không cho chọn Tiêu đề 1 (H1) — tiêu đề bài viết ở ngoài template
+              đã là H1 rồi, chọn thêm H1 trong nội dung sẽ bị trùng, không tốt
+              cho SEO (mỗi trang chỉ nên có đúng 1 thẻ H1). */}
+          {([2, 3, 4] as const).map((n) => (
             <DropItem key={n} onClick={() => editor.chain().focus().toggleHeading({ level: n }).run()} active={editor.isActive("heading", { level: n })}>
               <span style={{ fontSize: 18 - n * 2, fontWeight: 800 }}>Tiêu đề {n}</span>
             </DropItem>
@@ -1037,7 +1040,7 @@ export default function RichTextEditor({ value, onChange, placeholder = "Nhập 
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
-      StarterKit.configure({ heading: { levels: [1, 2, 3, 4] }, link: false, underline: false }),
+      StarterKit.configure({ heading: { levels: [2, 3, 4] }, link: false, underline: false }),
       Underline,
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       TextStyle,

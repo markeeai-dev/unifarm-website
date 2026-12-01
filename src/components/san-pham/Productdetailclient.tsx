@@ -76,6 +76,7 @@ export default function ProductDetailClient({ product, related }: { product: Pro
     const label = CATEGORIES.find((c) => c.id === product.category)?.label;
     return label ? t(label) : null;
   })();
+  const categorySlug = CATEGORIES.find((c) => c.id === product.category)?.slug;
 
   return (
     <div className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat">
@@ -92,11 +93,11 @@ export default function ProductDetailClient({ product, related }: { product: Pro
           >
             <ArrowLeft className="h-4 w-4" /> {t("Sản phẩm")}
           </Link>
-          {categoryLabel && product.category && (
+          {categoryLabel && categorySlug && (
             <>
               <span className="text-neutral-300">/</span>
               <Link
-                href={`/san-pham/danh-muc/${product.category}`}
+                href={`/san-pham/danh-muc/${categorySlug}`}
                 className="whitespace-nowrap font-bold text-[#006400] transition-colors hover:text-[#00520a] hover:underline"
               >
                 {categoryLabel}
@@ -117,7 +118,7 @@ export default function ProductDetailClient({ product, related }: { product: Pro
           </div>
 
           <div className="flex min-w-0 flex-col">
-            <ProductDetailPanel product={translated} categoryLabel={categoryLabel} t={t} />
+            <ProductDetailPanel product={translated} categoryLabel={categoryLabel} t={t} nameHeading="h1" />
 
             <div className="mt-auto flex flex-col gap-2.5">
               <Link
@@ -224,9 +225,9 @@ export default function ProductDetailClient({ product, related }: { product: Pro
             </div>
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <h2 className="uppercase text-xl font-black text-neutral-900 sm:text-2xl">{t("Sản phẩm cùng danh mục")}</h2>
-              {categoryLabel && product.category && (
+              {categoryLabel && categorySlug && (
                 <Link
-                  href={`/san-pham/danh-muc/${product.category}`}
+                  href={`/san-pham/danh-muc/${categorySlug}`}
                   className="text-sm font-bold text-[#006400] transition-colors hover:text-[#00520a] hover:underline"
                 >
                   {t("Xem tất cả")} {categoryLabel} →

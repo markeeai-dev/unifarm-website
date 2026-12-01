@@ -315,7 +315,7 @@ export default function ProductsShowcase({ products }: { products: Product[] }) 
             return (
               <Link
                 key={c.id}
-                href={c.id === 'all' ? '/san-pham' : `/san-pham/danh-muc/${c.id}`}
+                href={c.id === 'all' ? '/san-pham' : `/san-pham/danh-muc/${c.slug}`}
                 onClick={(e) => {
                   e.preventDefault();
                   setActiveCat(c.id);

@@ -251,9 +251,9 @@ export default function BlogDetailClient({ post, related }: { post: BlogPost; re
             />
             <div className="relative z-10">
               <p className="mb-4 text-[9px] font-bold uppercase tracking-[0.35em] text-[#FFFACD]">Unifarm</p>
-              <h3 className="uppercase mb-4 text-2xl font-semibold leading-tight text-white sm:text-3xl">
+              <h2 className="uppercase mb-4 text-2xl font-semibold leading-tight text-white sm:text-3xl">
                 Khám phá thêm về Unifarm
-              </h3>
+              </h2>
               <p className="mx-auto mb-6 max-w-2xl text-sm font-light leading-relaxed text-white/55">
                 Tìm hiểu sản phẩm nông sản sạch và hành trình phát triển bền vững của chúng tôi.
               </p>
@@ -294,7 +294,7 @@ export default function BlogDetailClient({ post, related }: { post: BlogPost; re
               </div>
               <div className="h-px flex-1 bg-gradient-to-r from-[#006400]/25 to-transparent" />
             </div>
-            <h3 className="uppercase mb-10 text-2xl font-black text-gray-900">Bài viết liên quan</h3>
+            <h2 className="uppercase mb-10 text-2xl font-black text-gray-900">Bài viết liên quan</h2>
             <div className="grid gap-7 sm:grid-cols-3">
               {related.map((r) => {
                 const rtc = TAG_COLOR[r.tag] ?? DEFAULT_TAG_COLOR;

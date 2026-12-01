@@ -179,9 +179,9 @@ export default function AgroviaHero() {
                     : 'pointer-events-none absolute inset-0 translate-y-3.5 opacity-0'
                 }`}
               >
-                <h1 className="uppercase text-[2.3rem] font-medium leading-[1.06] tracking-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.25)] sm:text-[3rem] lg:text-[3.6rem] [&_em]:font-medium [&_em]:not-italic [&_em]:italic [&_em]:text-[#87cefa]">
+                <h2 className="uppercase text-[2.3rem] font-medium leading-[1.06] tracking-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.25)] sm:text-[3rem] lg:text-[3.6rem] [&_em]:font-medium [&_em]:not-italic [&_em]:italic [&_em]:text-[#87cefa]">
                   {t(s.title)}
-                </h1>
+                </h2>
                 <p className="mt-4 max-w-[420px] font-sans text-[1.25rem] font-medium leading-[1.55] text-cream/[0.82] lg:max-w-[540px] lg:text-[1.4rem]">
                   {t(s.subhead)}
                 </p>

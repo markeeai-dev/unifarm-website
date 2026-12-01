@@ -15,21 +15,23 @@ import { ProductImage } from "@/components/ProductDetailPanel";
 
 type Params = { params: Promise<{ category: string }> };
 
-const VALID_CATEGORIES = CATEGORIES.filter((c) => c.id !== "all").map((c) => c.id);
+const VALID_SLUGS = CATEGORIES.filter((c) => c.id !== "all").map((c) => c.slug);
 
 export const revalidate = 60;
 
 export function generateStaticParams() {
-  return VALID_CATEGORIES.map((category) => ({ category }));
+  return VALID_SLUGS.map((category) => ({ category }));
 }
 
-function getCategory(id: string) {
-  return CATEGORIES.find((c) => c.id === id && c.id !== "all") ?? null;
+// Param nhận vào là `slug` (SEO-friendly, tiếng Việt), không phải `id` nội bộ
+// dùng trong DB — tra theo slug.
+function getCategory(slug: string) {
+  return CATEGORIES.find((c) => c.slug === slug && c.id !== "all") ?? null;
 }
 
-async function getProducts(category: string) {
+async function getProducts(categoryId: string) {
   const rows = (await sql`
-    SELECT * FROM products WHERE category = ${category} ORDER BY sort_order ASC, created_at ASC
+    SELECT * FROM products WHERE category = ${categoryId} ORDER BY sort_order ASC, created_at ASC
   `) as Product[];
   return rows;
 }
@@ -45,7 +47,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/san-pham/danh-muc/${category}` },
+    alternates: { canonical: `/san-pham/danh-muc/${cat.slug}` },
     openGraph: { title, description },
   };
 }
@@ -55,8 +57,8 @@ export default async function ProductCategoryPage({ params }: Params) {
   const cat = getCategory(category);
   if (!cat) notFound();
 
-  const products = await getProducts(category);
-  const otherCategories = CATEGORIES.filter((c) => c.id !== "all" && c.id !== category);
+  const products = await getProducts(cat.id);
+  const otherCategories = CATEGORIES.filter((c) => c.id !== "all" && c.id !== cat.id);
 
   return (
     <div className="flex flex-1 flex-col">

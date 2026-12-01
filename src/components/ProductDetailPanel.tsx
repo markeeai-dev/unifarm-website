@@ -221,10 +221,15 @@ export function ProductDetailPanel({
   product,
   categoryLabel,
   t = (s: string) => s,
+  // Bản xem trước ở popup "xem nhanh" (admin + lưới sản phẩm) không phải
+  // trang riêng nên vẫn dùng h3; chỉ trang chi tiết thật sự (/san-pham/[slug])
+  // mới cần h1 cho tên sản phẩm — mỗi trang chỉ nên có đúng 1 h1 (SEO).
+  nameHeading: NameHeading = 'h3',
 }: {
   product: ProductLike;
   categoryLabel?: string | null;
   t?: (text: string) => string;
+  nameHeading?: 'h1' | 'h3';
 }) {
   return (
     <div className="flex min-w-0 flex-col">
@@ -233,7 +238,7 @@ export function ProductDetailPanel({
           {categoryLabel}
         </span>
       )}
-      <h3 className="uppercase text-xl font-extrabold text-neutral-900 sm:text-2xl">{product.name || '—'}</h3>
+      <NameHeading className="uppercase text-xl font-extrabold text-neutral-900 sm:text-2xl">{product.name || '—'}</NameHeading>
       {product.subtitle && <p className="mt-1 text-sm font-semibold text-neutral-500">{product.subtitle}</p>}
       {getCertBadge(product, t) && (
         <p className="mb-4 mt-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#006400] sm:text-sm">
