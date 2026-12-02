@@ -23,9 +23,13 @@ const nextConfig: NextConfig = {
     const legacySiteRedirects = [
       // Các mục đã gộp lại thành 1 trang duy nhất ở site mới (trước đây có
       // nhiều trang con riêng).
-      { source: "/gioi-thieu/:path*", destination: "/gioi-thieu", permanent: true },
-      { source: "/dich-vu/:path*", destination: "/dich-vu", permanent: true },
-      { source: "/he-thong-phan-phoi/:path*", destination: "/he-thong-phan-phoi", permanent: true },
+      // `:path+` (một hoặc nhiều đoạn) — không phải `:path*` (0 hoặc nhiều).
+      // Nếu dùng `:path*`, nó khớp luôn cả chính URL hiện tại không path con
+      // (vd "/gioi-thieu" khớp với path=[]) và redirect y hệt sang chính nó
+      // → vòng lặp vô hạn, sập hẳn trang đang hoạt động thật.
+      { source: "/gioi-thieu/:path+", destination: "/gioi-thieu", permanent: true },
+      { source: "/dich-vu/:path+", destination: "/dich-vu", permanent: true },
+      { source: "/he-thong-phan-phoi/:path+", destination: "/he-thong-phan-phoi", permanent: true },
       { source: "/chi-tiet-du-an/:path*", destination: "/du-an-hop-tac", permanent: true },
 
       // Hệ thống bài viết cũ — không giữ lại từng bài, chuyển về trang danh

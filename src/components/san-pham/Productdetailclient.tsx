@@ -258,7 +258,7 @@ export default function ProductDetailClient({ product, related }: { product: Pro
                     </Link>
                     <Link
                       href="/#contact"
-                      aria-label={`Liên hệ tư vấn giá ${rName}`}
+                      aria-label={`${t("Liên hệ tư vấn giá")} ${rName}`}
                       className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#87cefa]/20 px-3 py-1 text-[12px] font-bold text-[#006400] transition-colors duration-300 hover:bg-[#006400] hover:text-[#fffacd] sm:text-[13px]"
                     >
                       <PhoneIcon className="h-3.5 w-3.5" />

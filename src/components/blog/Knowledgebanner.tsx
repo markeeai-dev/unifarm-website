@@ -78,22 +78,6 @@ export default function KnowledgeBanner() {
                   className="object-contain"
                 />
               </div>
-
-              <div className="text-left">
-                <div
-                  className="text-[27px] font-extrabold leading-none tracking-[-1.5px] text-white sm:text-4xl"
-                  style={{ textShadow: "0 2px 12px rgba(0,20,10,0.7)" }}
-                >
-                  UNI<span className="text-[#9bdc6a]">FARM</span>
-                </div>
-
-                <p
-                  className="mt-1 text-[8px] font-semibold tracking-[1px] text-white/85 sm:text-[10px] sm:tracking-[1.5px]"
-                  style={{ textShadow: "0 1px 8px rgba(0,20,10,0.7)" }}
-                >
-                  {t("KIẾN TẠO NÔNG NGHIỆP BỀN VỮNG")}
-                </p>
-              </div>
             </Link>
 
             {/* Tiêu đề */}

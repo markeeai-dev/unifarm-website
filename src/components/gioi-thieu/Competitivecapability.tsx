@@ -184,7 +184,7 @@ export default function CompetitiveCapability() {
 
         {/* IMAGE TABS — hover to expand, auto-advance every 3.5 seconds */}
         <div className="relative mt-8 sm:mt-9 lg:mt-10">
-          <div className="flex h-[360px] flex-col gap-3 sm:h-[380px] sm:flex-row sm:gap-3 lg:h-[360px] lg:gap-4">
+          <div className="flex h-[360px] flex-col gap-3 sm:h-[380px] sm:flex-row sm:gap-3 lg:h-[420px] lg:gap-4">
             {STAGES.map((s, i) => {
               const Icon = s.icon;
               const active = activeStage === i;
@@ -223,7 +223,7 @@ export default function CompetitiveCapability() {
 
                   <div className={`p-4 text-white transition-all duration-500 sm:p-5 lg:p-7 ${active ? "opacity-100" : "sm:pb-6"}`}>
                     <div className={`mb-3 h-1 rounded-full bg-[#FFFACD] transition-all duration-500 ${active ? "w-12" : "w-7"}`} />
-                    <h3 className={`font-extrabold uppercase leading-snug drop-shadow-md transition-all duration-500 ${active ? "text-lg sm:text-2xl lg:text-[1.7rem]" : "text-sm sm:text-base lg:[writing-mode:vertical-rl] lg:rotate-180 lg:whitespace-nowrap"}`}>
+                    <h3 className={`font-extrabold uppercase leading-snug drop-shadow-md transition-all duration-500 ${active ? "text-lg sm:text-2xl lg:text-[1.7rem]" : "text-sm sm:text-base lg:text-sm lg:[writing-mode:vertical-rl] lg:rotate-180 lg:whitespace-nowrap"}`}>
                       {t(s.title)}
                     </h3>
                     <div className={`grid transition-all duration-500 ${active ? "mt-3 grid-rows-[1fr] opacity-100" : "mt-0 grid-rows-[0fr] opacity-0 sm:hidden"}`}>

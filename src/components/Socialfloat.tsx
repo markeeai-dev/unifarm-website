@@ -13,14 +13,6 @@ function FacebookGlyph(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-function ZaloGlyph(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M12 2C6.48 2 2 6.03 2 11c0 2.85 1.47 5.39 3.77 7.04-.17.9-.63 2.33-1.57 3.6a.4.4 0 0 0 .42.62c1.95-.43 3.52-1.3 4.5-1.98A11.6 11.6 0 0 0 12 20c5.52 0 10-4.03 10-9s-4.48-9-10-9Zm-4.55 7.1h3.98c.33 0 .6.27.6.6 0 .18-.08.34-.21.45l-3.14 2.95h2.75c.33 0 .6.27.6.6s-.27.6-.6.6H7.3a.6.6 0 0 1-.41-1.04l3.15-2.96H7.45a.6.6 0 0 1-.6-.6c0-.33.27-.6.6-.6Zm7.2-.1c.9 0 1.63.49 2 1.19v-.5c0-.33.27-.6.6-.6s.6.27.6.6v3.9c0 .33-.27.6-.6.6s-.6-.27-.6-.6v-.1a2.3 2.3 0 0 1-2 1.09 2.54 2.54 0 0 1 0-5.08Zm0 1.2a1.34 1.34 0 1 0 0 2.68 1.34 1.34 0 0 0 0-2.68Z" />
-    </svg>
-  );
-}
-
 function LinkedinGlyph(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -82,18 +74,13 @@ const CHANNELS = [
     icon: YoutubeGlyph,
   },
   {
-    label: "Zalo",
-    href: "https://zalo.me",
-    icon: ZaloGlyph,
-  },
-  {
     label: "Email",
-    href: "mailto:hi@unifarm.com",
+    href: "mailto:unifarm12062029@gmail.com",
     icon: Mail,
   },
   {
     label: "Gọi ngay",
-    href: "tel:+840988001002",
+    href: "tel:+840833780126",
     icon: Phone,
   },
 ];
@@ -176,7 +163,7 @@ export default function SocialFloat() {
                     animationDelay: open ? `${i * 0.12}s` : "0s",
                   }}
                 >
-                  <c.icon size={19} strokeWidth={1.8} className="relative z-10 h-[19px] w-[19px] shrink-0" />
+                  <c.icon size={24} strokeWidth={1.8} className="relative z-10 h-6 w-6 shrink-0" />
 
                   {/* Tooltip — pill kem/forest đồng bộ badge của site */}
                   <span
@@ -207,12 +194,7 @@ export default function SocialFloat() {
         }`}
         style={{ background: "#063B24" }}
       >
-        {!open && (
-          <>
-            <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#FFFACD]/35" />
-            <span className="absolute right-0.5 top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#FFFACD]" />
-          </>
-        )}
+        {!open && <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#FFFACD]/35" />}
         <span className="absolute inset-0 -z-10 origin-bottom-left scale-0 rounded-full bg-white/15 transition-transform duration-500 ease-out group-hover:scale-150" />
 
         {open ? (
