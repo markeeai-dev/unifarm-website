@@ -6,9 +6,15 @@ const nextConfig: NextConfig = {
     // không dấu cho đúng chuẩn SEO. Giữ redirect 301 vì các URL cũ đã từng
     // lên production một thời gian ngắn, có thể đã bị crawl/chia sẻ.
     const categoryRedirects = [
-      { source: "/san-pham/danh-muc/fresh", destination: "/san-pham/danh-muc/trai-cay-tuoi", permanent: true },
-      { source: "/san-pham/danh-muc/seedling", destination: "/san-pham/danh-muc/cay-giong-nuoi-cay-mo", permanent: true },
-      { source: "/san-pham/danh-muc/processed", destination: "/san-pham/danh-muc/san-pham-che-bien", permanent: true },
+      { source: "/san-pham/danh-muc/fresh", destination: "/danh-muc/trai-cay-tuoi", permanent: true },
+      { source: "/san-pham/danh-muc/seedling", destination: "/danh-muc/cay-giong-nuoi-cay-mo", permanent: true },
+      { source: "/san-pham/danh-muc/processed", destination: "/danh-muc/san-pham-che-bien", permanent: true },
+      // Trang danh mục trước đây nằm ở /san-pham/danh-muc/[slug] — chuyển hẳn
+      // ra top-level /danh-muc/[slug] cho URL ngắn gọn, đúng yêu cầu. URL cũ
+      // đã từng lên production nên vẫn giữ 301 sang vị trí mới.
+      { source: "/san-pham/danh-muc/trai-cay-tuoi", destination: "/danh-muc/trai-cay-tuoi", permanent: true },
+      { source: "/san-pham/danh-muc/cay-giong-nuoi-cay-mo", destination: "/danh-muc/cay-giong-nuoi-cay-mo", permanent: true },
+      { source: "/san-pham/danh-muc/san-pham-che-bien", destination: "/danh-muc/san-pham-che-bien", permanent: true },
     ];
 
     // Website cũ (WordPress/WooCommerce, có bản tiếng Anh ở /en/...) đã đổi

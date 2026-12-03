@@ -8,7 +8,7 @@ import { sql, type Product } from "@/lib/db";
 import { CATEGORIES } from "@/lib/categories";
 import { ProductImage } from "@/components/ProductDetailPanel";
 
-// Trang danh mục sản phẩm (/san-pham/danh-muc/[category]) — theo quy tắc SEO
+// Trang danh mục sản phẩm (/danh-muc/[category]) — theo quy tắc SEO
 // nội bộ: không cần làm nổi bật trong giao diện hiện tại (tab danh mục ở
 // /san-pham vẫn lọc tại chỗ bằng JS như cũ), nhưng BẮT BUỘC phải tồn tại
 // link thật trong source để Google index được từng danh mục riêng.
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/san-pham/danh-muc/${cat.slug}` },
+    alternates: { canonical: `/danh-muc/${cat.slug}` },
     openGraph: { title, description },
   };
 }
@@ -118,7 +118,7 @@ export default async function ProductCategoryPage({ params }: Params) {
             {otherCategories.map((c) => (
               <Link
                 key={c.id}
-                href={`/san-pham/danh-muc/${c.id}`}
+                href={`/danh-muc/${c.slug}`}
                 className="rounded-full border border-[#006400]/30 px-4 py-1.5 text-xs font-bold text-[#006400] transition-colors hover:bg-[#006400]/5"
               >
                 {c.label}

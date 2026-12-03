@@ -306,7 +306,7 @@ export default function ProductsShowcase({ products }: { products: Product[] }) 
           </h2>
         </div>
 
-        {/* Category tabs — link thật tới /san-pham/danh-muc/[id] (bắt buộc có
+        {/* Category tabs — link thật tới /danh-muc/[slug] (bắt buộc có
             trong source theo quy tắc SEO nội bộ), nhưng bấm vẫn chỉ lọc tại
             chỗ bằng JS như cũ (preventDefault), không đổi giao diện/hành vi. */}
         <div className="mb-8 flex flex-wrap justify-center gap-x-6 gap-y-2 border-b border-neutral-200 pb-4 sm:mb-10 sm:gap-x-10">
@@ -315,7 +315,7 @@ export default function ProductsShowcase({ products }: { products: Product[] }) 
             return (
               <Link
                 key={c.id}
-                href={c.id === 'all' ? '/san-pham' : `/san-pham/danh-muc/${c.slug}`}
+                href={c.id === 'all' ? '/san-pham' : `/danh-muc/${c.slug}`}
                 onClick={(e) => {
                   e.preventDefault();
                   setActiveCat(c.id);

@@ -40,7 +40,7 @@ const OPTIONS: Option[] = [
     id: "nha-may",
     title: "Nhà máy chế biến",
     desc: "Tổ hợp chế biến sâu chuối và dưa hấu theo dây chuyền cấp đông IQF khép kín — từ nguyên liệu vùng trồng đến thành phẩm xuất khẩu.",
-    image: "/images/nha-may-che-bien/nha-may-cong.jpg",
+    image: "/images/nha-may-che-bien/nha-may-cong-nho.jpg",
     tag: "Dự án đang vận hành",
     cta: "Khám phá nhà máy",
     href: "/du-an-hop-tac/nha-may-che-bien",

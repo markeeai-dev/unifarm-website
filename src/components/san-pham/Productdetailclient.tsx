@@ -97,7 +97,7 @@ export default function ProductDetailClient({ product, related }: { product: Pro
             <>
               <span className="text-neutral-300">/</span>
               <Link
-                href={`/san-pham/danh-muc/${categorySlug}`}
+                href={`/danh-muc/${categorySlug}`}
                 className="whitespace-nowrap font-bold text-[#006400] transition-colors hover:text-[#00520a] hover:underline"
               >
                 {categoryLabel}
@@ -227,7 +227,7 @@ export default function ProductDetailClient({ product, related }: { product: Pro
               <h2 className="uppercase text-xl font-black text-neutral-900 sm:text-2xl">{t("Sản phẩm cùng danh mục")}</h2>
               {categoryLabel && categorySlug && (
                 <Link
-                  href={`/san-pham/danh-muc/${categorySlug}`}
+                  href={`/danh-muc/${categorySlug}`}
                   className="text-sm font-bold text-[#006400] transition-colors hover:text-[#00520a] hover:underline"
                 >
                   {t("Xem tất cả")} {categoryLabel} →
