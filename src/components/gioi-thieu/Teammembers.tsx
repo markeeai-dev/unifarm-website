@@ -513,7 +513,7 @@ export default function TeamMembers() {
   const dragOffsetPercent = dragBaseWidth ? (dragX / dragBaseWidth) * 100 : 0;
 
   return (
-    <section className="w-full bg-[#fffacd] py-16 sm:py-20 lg:py-15">
+    <section data-section="team-members" className="w-full bg-[#fffacd] py-16 sm:py-20 lg:py-15">
       <div
         ref={sectionRef}
         className="mx-auto max-w-full px-4 transition-all ease-out sm:px-6 lg:px-8"

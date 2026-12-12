@@ -217,7 +217,7 @@ export default function FreshProduceShowcase() {
   );
 
   return (
-    <section ref={sectionRef} className="w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat">
+    <section data-section="fresh-produce-showcase" ref={sectionRef} className="w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat">
       <div className="mx-auto max-w-[1500px] px-5 py-16 sm:px-8 sm:py-20 lg:py-10">
         <SectionTitle visible={visible} />
 

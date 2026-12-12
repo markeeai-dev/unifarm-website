@@ -37,7 +37,7 @@ export default function NhaMayBanner() {
   }, [introReady]);
 
   return (
-    <section
+    <section data-section="nha-may-banner"
       className="relative flex min-h-[850px] w-full flex-col overflow-hidden sm:min-h-[920px] lg:min-h-screen"
       aria-label={t("Nhà máy chế biến Unifarm")}
     >

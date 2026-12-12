@@ -27,7 +27,7 @@ export default function NhaMayCta() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative w-full overflow-hidden py-16 sm:py-24">
+    <section data-section="nha-may-cta" className="relative w-full overflow-hidden py-16 sm:py-24">
       <Image
         src="/images/nha-may-che-bien/day-chuyen-chuoi-1.jpg"
         alt=""

@@ -212,7 +212,7 @@ export default function SmartFarmingSolutions() {
   );
 
   return (
-    <section ref={sectionRef} className="w-full overflow-hidden bg-cream">
+    <section data-section="smart-farming-solutions" ref={sectionRef} className="w-full overflow-hidden bg-cream">
       <div className="mx-auto w-full max-w-[1500px] px-[20px] py-[64px] sm:px-[40px] sm:py-[88px] lg:py-[70px]">
         {/* Top block: heading (left) and sub-heading (right) flow independently — no forced height match */}
         <div className="grid grid-cols-1 gap-x-[40px] items-start lg:grid-cols-2">

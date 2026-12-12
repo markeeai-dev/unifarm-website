@@ -50,7 +50,7 @@ export default function DuanNguyenTac() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative w-full overflow-hidden bg-white bg-[url('/images/nen_trang.png')] bg-repeat py-16 sm:py-20">
+    <section data-section="du-an-nguyen-tac" className="relative w-full overflow-hidden bg-white bg-[url('/images/nen_trang.png')] bg-repeat py-16 sm:py-20">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         {/* Header gọn: eyebrow + tiêu đề + 1 dòng mô tả */}
         <motion.div

@@ -83,7 +83,7 @@ export default function BlogPageClient({ posts }: { posts: BlogPost[] }) {
 
       {/* ═══════ LATEST ═══════ */}
       {latestPosts.length > 0 && (
-        <section
+        <section data-section="blog-list-1"
           id="latest"
           className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-24"
         >
@@ -122,7 +122,7 @@ export default function BlogPageClient({ posts }: { posts: BlogPost[] }) {
 
       {/* ═══════ POPULAR — dark green section ═══════ */}
       {popularPosts.length > 0 && (
-        <section
+        <section data-section="blog-list-2"
           id="popular"
           className="relative overflow-hidden py-24"
           style={{ background: "linear-gradient(148deg, #006400 0%, #0B7A0B 55%, #06301B 100%)" }}
@@ -183,7 +183,7 @@ export default function BlogPageClient({ posts }: { posts: BlogPost[] }) {
       )}
 
       {/* ═══════ ALL POSTS ═══════ */}
-      <section className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-24">
+      <section data-section="blog-list-3" className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-24">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -265,7 +265,7 @@ export default function BlogPageClient({ posts }: { posts: BlogPost[] }) {
       </section>
 
       {/* ═══════ CTA ═══════ */}
-      {/* <section className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16">
+      {/* <section data-section="blog-list-4" className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16">
         <Particles count={14} light seed={5} />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
           <div

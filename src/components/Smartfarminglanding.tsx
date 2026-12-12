@@ -115,7 +115,7 @@ export default function SmartFarmingLanding() {
       {/* ============================================================ */}
       {/* SECTION 1 — Title / subtitle                                  */}
       {/* ============================================================ */}
-      <section className="mx-auto max-w-[1500px] px-6 pt-16 pb-10 md:px-10 md:pt-24">
+      <section data-section="smart-farming-landing-1" className="mx-auto max-w-[1500px] px-6 pt-16 pb-10 md:px-10 md:pt-24">
         <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-12">
           {/* Left: heading, slides in from the left */}
           <div
@@ -154,7 +154,7 @@ export default function SmartFarmingLanding() {
       {/* ============================================================ */}
       {/* SECTION 2 — 4 feature cards                                   */}
       {/* ============================================================ */}
-      <section className="mx-auto max-w-[1500px] px-6 pb-16 md:px-10">
+      <section data-section="smart-farming-landing-2" className="mx-auto max-w-[1500px] px-6 pb-16 md:px-10">
         <div ref={cardsRef} className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {FEATURE_CARDS.map(({ icon: Icon, title, subtitle }, i) => (
             <div
@@ -177,7 +177,7 @@ export default function SmartFarmingLanding() {
       {/* ============================================================ */}
       {/* SECTION 3 — Autoplaying video with overlay widgets            */}
       {/* ============================================================ */}
-      <section
+      <section data-section="smart-farming-landing-3"
         ref={videoRef}
         className="relative mx-auto max-w-[1500px] overflow-hidden px-6 md:px-10"
       >
@@ -255,7 +255,7 @@ export default function SmartFarmingLanding() {
       {/* ============================================================ */}
       {/* SECTION 4 — Stats with count-up                               */}
       {/* ============================================================ */}
-      <section className="mx-auto max-w-[1500px] px-6 py-16 md:px-10">
+      <section data-section="smart-farming-landing-4" className="mx-auto max-w-[1500px] px-6 py-16 md:px-10">
         <div ref={statsRef} className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {STATS.map((stat, i) => (
             <StatCard key={stat.label} {...stat} index={i} start={statsInView} />

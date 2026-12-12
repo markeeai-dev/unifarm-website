@@ -141,7 +141,7 @@ export default function GreenPlatformIntro() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="w-full bg-cream">
+    <section data-section="green-platform-intro" ref={sectionRef} className="w-full bg-cream">
       {/* Fixed pixel container — same true width on every device, no rem drift */}
       <div className="mx-auto w-full max-w-[1500px] px-[20px] py-[34px] sm:px-[40px] sm:py-[80px] lg:py-[60px]">
         {/* Badge */}

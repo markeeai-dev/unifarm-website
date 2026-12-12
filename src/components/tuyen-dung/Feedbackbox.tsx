@@ -78,7 +78,7 @@ export default function FeedbackBox() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#06301B] via-[#06301B] to-[#006400] py-16 sm:py-20 lg:py-28">
+    <section data-section="feedback-box" className="relative overflow-hidden bg-gradient-to-br from-[#06301B] via-[#06301B] to-[#006400] py-16 sm:py-20 lg:py-28">
       {/* decorative ambient glows */}
       <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-white/5 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -right-10 h-80 w-80 rounded-full bg-[#FFFACD]/10 blur-3xl" />

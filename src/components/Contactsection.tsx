@@ -93,7 +93,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section
+    <section data-section="contact-section"
       id="contact"
       ref={sectionRef}
       className="relative isolate min-h-[78vh] w-full overflow-hidden"

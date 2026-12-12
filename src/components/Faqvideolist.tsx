@@ -120,7 +120,7 @@ export default function FaqVideoList() {
   }, [openIndex]);
 
   return (
-    <section ref={sectionRef} className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat">
+    <section data-section="faq-video-list" ref={sectionRef} className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat">
       <div className="mx-auto w-full max-w-[1300px] px-[20px] py-[64px] sm:px-[40px] sm:py-[88px] lg:py-[104px]">
         {/* Badge — rises from below on scroll-in */}
         <div

@@ -219,7 +219,7 @@ export default function CompanyJourney() {
   const segmentWidth = 100 / count;
 
   return (
-    <section
+    <section data-section="company-journey"
       ref={sectionRef}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}

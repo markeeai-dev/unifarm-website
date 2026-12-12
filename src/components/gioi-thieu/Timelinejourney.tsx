@@ -219,7 +219,7 @@ export default function TimelineJourney({ milestones }: { milestones: TimelineMi
   if (n === 0) return null;
 
   return (
-    <section
+    <section data-section="timeline-journey"
       ref={sectionRef}
       className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_trang.png')] bg-repeat py-20 sm:py-28"
     >

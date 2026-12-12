@@ -51,7 +51,7 @@ export default function HeroBanner() {
   }, [introReady]);
 
   return (
-    <section
+    <section data-section="dich-vu-banner"
       className="relative w-full overflow-hidden"
       style={{ minHeight: "800px" }}
       aria-label="Dịch vụ Unifarm"

@@ -184,7 +184,7 @@ export default function RiceTabsShowcase() {
   };
 
   return (
-    <section ref={sectionRef} className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+    <section data-section="rice-tabs-showcase" ref={sectionRef} className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto w-full max-w-[1500px]">
         {/* TIÊU ĐỀ SECTION */}
         <div className="mb-8 text-center sm:mb-10">

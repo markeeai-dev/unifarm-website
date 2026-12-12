@@ -51,7 +51,7 @@ export default function DuanBanner() {
   }, [introReady]);
 
   return (
-    <section
+    <section data-section="du-an-banner"
       className="relative w-full overflow-hidden min-h-[1120px] sm:min-h-[860px]"
       aria-label={t("Dự án & Hợp tác Unifarm")}
     >

@@ -93,7 +93,7 @@ function RevealFromRight({
 export default function WhyUnifarm() {
   const { t } = useLanguage();
   return (
-    <section
+    <section data-section="why-unifarm"
       id="gioi-thieu-unifarm"
       className="bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-14 lg:py-5"
     >

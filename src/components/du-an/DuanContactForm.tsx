@@ -108,7 +108,7 @@ export default function DuanContactForm() {
   };
 
   return (
-    <section
+    <section data-section="du-an-contact-form"
       id="hop-tac"
       className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-20 sm:py-10"
     >

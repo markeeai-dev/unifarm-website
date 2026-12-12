@@ -46,7 +46,7 @@ export default function HeThongPhanPhoi({ stores }: { stores: Distributor[] }) {
   );
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-14 font-body sm:py-20">
+    <section data-section="he-thong-phan-phoi" className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-14 font-body sm:py-20">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-24 top-0 h-64 w-64 rounded-full bg-[#87cefa]/12 blur-3xl" />
         <div className="absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-[#ffb08a]/10 blur-3xl" />

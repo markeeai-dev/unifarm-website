@@ -331,7 +331,7 @@ const { ref: topRef, inView: topInView } =
 const { ref: bottomRef, inView: bottomInView } =
   useInView<HTMLDivElement>(0.05);
   return (
-    <section
+    <section data-section="agriculture-projects"
         className="relative overflow-hidden py-16 sm:py-20 md:py-28"
         style={{
             backgroundImage: `url(${backgroundImage})`,

@@ -130,7 +130,7 @@ function ServiceCard({ service }: { service: (typeof SERVICES)[number] }) {
 export default function ServicesSection() {
   const { t } = useLanguage();
   return (
-    <section className="bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat pb-20 pt-81 lg:pb-28 lg:pt-[60px]">
+    <section data-section="services-section" className="bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat pb-20 pt-81 lg:pb-28 lg:pt-[60px]">
       <div className="mx-auto max-w-[1500px] px-4 sm:px-6">
         <RevealFromRight className="flex flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-3">
           {/* <Image

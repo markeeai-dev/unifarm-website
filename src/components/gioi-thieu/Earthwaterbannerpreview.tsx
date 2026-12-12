@@ -173,7 +173,7 @@ export default function EarthWaterBannerPreview() {
   };
 
   return (
-    <section
+    <section data-section="earth-water-banner-preview"
       ref={ref}
       className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat px-4 pb-4 pt-6 sm:px-6 lg:px-0 lg:pb-0"
     >

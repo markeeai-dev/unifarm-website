@@ -8,7 +8,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 export default function ApplyFinalCTA() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-[#006400] py-20 text-center md:py-24">
+    <section data-section="apply-final-cta" className="relative overflow-hidden bg-[#006400] py-20 text-center md:py-24">
       {/* Background image */}
       <Image
         src="/images/banana-leaf-drops.jpg"

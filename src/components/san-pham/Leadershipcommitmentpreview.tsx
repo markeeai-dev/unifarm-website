@@ -82,7 +82,7 @@ export default function LeadershipCommitment() {
   };
 
   return (
-    <section className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-14 sm:py-20">
+    <section data-section="leadership-commitment-preview" className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-14 sm:py-20">
       {/* <h2 className="mb-10 sm:mb-14 px-4 text-center text-2xl sm:text-3xl md:text-4xl font-semibold text-neutral-800">
         Cam kết chất lượng từ Ban Lãnh Đạo Unifarm
       </h2> */}

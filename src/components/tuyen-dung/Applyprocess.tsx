@@ -98,7 +98,7 @@ function DrawLine({
 export default function ApplyProcess() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-[#06301B] py-16 md:py-20">
+    <section data-section="apply-process" className="relative overflow-hidden bg-[#06301B] py-16 md:py-20">
       {/* Background photo — tinted green via multiply overlay so it reads as on-brand */}
       <div className="absolute inset-0" aria-hidden="true">
         <Image

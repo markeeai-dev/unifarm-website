@@ -62,7 +62,7 @@ export default function DuanLinhVuc() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 sm:py-20">
+    <section data-section="du-an-linh-vuc" className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 sm:py-20">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 18 }}

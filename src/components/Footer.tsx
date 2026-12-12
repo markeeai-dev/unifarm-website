@@ -44,8 +44,8 @@ const guideLinks: LinkItem[] = [
 
 const socials = [
   { name: "Facebook", href: "https://www.facebook.com/Unifarm.SafeFoodForLife", path: "M13 22v-8h2.7l.4-3.3H13V8.6c0-.9.3-1.6 1.7-1.6H16V4.1C15.6 4 14.6 4 13.5 4 11.1 4 9.5 5.4 9.5 8.2v2.5H7V14h2.5v8H13Z" },
-  { name: "Youtube", href: "https://www.youtube.com/@unifarm.safefoodforlifeui2999", path: "M21.6 7.2s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C15.9 4 12 4 12 4h0s-3.9 0-6.7.2c-.4 0-1.3.1-2.1.9-.6.6-.8 2.1-.8 2.1S2.2 9 2.2 10.8v1.4C2.2 14 2.4 15.8 2.4 15.8s.2 1.5.8 2.1c.8.8 1.9.8 2.3.9 1.7.2 7.5.2 7.5.2s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.8.2-3.6v-1.4c0-1.8-.2-3.6-.2-3.6ZM9.9 14.6V8.9l5.3 2.9-5.3 2.8Z" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/company/unifarmvn/", path: "M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2C18.5 11.1 17.5 10.1 15.9 10.1C14.9 10.1 14.2 10.6 13.8 11.2V10.3H11.4C11.4 10.6 11.4 18.5 11.4 18.5H13.8V14C13.8 13.7 13.8 13.5 13.9 13.3C14.1 12.8 14.6 12.2 15.4 12.2C16.4 12.2 16.9 12.9 16.9 14.1V18.5H18.5M8.7 9.1C9.5 9.1 10 8.5 10 7.8C10 7.1 9.5 6.5 8.7 6.5C7.9 6.5 7.4 7.1 7.4 7.8C7.4 8.5 7.9 9.1 8.7 9.1M9.9 18.5V10.3H7.5V18.5H9.9Z" },
+  { name: "Youtube", href: "https://www.youtube.com/@KeyHomeUnifarm", path: "M21.6 7.2s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C15.9 4 12 4 12 4h0s-3.9 0-6.7.2c-.4 0-1.3.1-2.1.9-.6.6-.8 2.1-.8 2.1S2.2 9 2.2 10.8v1.4C2.2 14 2.4 15.8 2.4 15.8s.2 1.5.8 2.1c.8.8 1.9.8 2.3.9 1.7.2 7.5.2 7.5.2s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.8.2-3.6v-1.4c0-1.8-.2-3.6-.2-3.6ZM9.9 14.6V8.9l5.3 2.9-5.3 2.8Z" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/unifarm-agriculture-corporation-5260a6455/", path: "M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2C18.5 11.1 17.5 10.1 15.9 10.1C14.9 10.1 14.2 10.6 13.8 11.2V10.3H11.4C11.4 10.6 11.4 18.5 11.4 18.5H13.8V14C13.8 13.7 13.8 13.5 13.9 13.3C14.1 12.8 14.6 12.2 15.4 12.2C16.4 12.2 16.9 12.9 16.9 14.1V18.5H18.5M8.7 9.1C9.5 9.1 10 8.5 10 7.8C10 7.1 9.5 6.5 8.7 6.5C7.9 6.5 7.4 7.1 7.4 7.8C7.4 8.5 7.9 9.1 8.7 9.1M9.9 18.5V10.3H7.5V18.5H9.9Z" },
 ];
 
 function AccordionColumn({
@@ -119,7 +119,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden text-white">
+    <footer data-section="footer" className="relative overflow-hidden text-white">
       {/* Background photo + brand-toned wash */}
       <div className="absolute inset-0 -z-10">
         <div

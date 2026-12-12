@@ -205,7 +205,7 @@ export default function CoreValues() {
   const activeVal = CORE_VALUES[active];
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat pt-0 pb-20 font-body sm:pb-0">
+    <section data-section="core-values" className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat pt-0 pb-20 font-body sm:pb-0">
       {/* đốm sáng trang trí phía sau */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-[#87cefa]/15 blur-3xl" />

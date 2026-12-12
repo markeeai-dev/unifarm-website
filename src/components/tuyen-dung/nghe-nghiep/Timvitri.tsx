@@ -35,7 +35,7 @@ const ITEM_VARIANTS = {
 export default function TimViTri() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 md:py-24">
+    <section data-section="tim-vi-tri" className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 md:py-24">
       <div
         aria-hidden
         className="pointer-events-none absolute -left-32 top-10 h-[420px] w-[420px] rounded-full bg-[#006400]/[0.06] blur-[110px]"

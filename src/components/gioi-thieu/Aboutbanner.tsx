@@ -37,7 +37,7 @@ export default function AboutBanner({
   subtitle = "Một nền nông nghiệp tạo ra sản phẩm tốt hơn, sử dụng tài nguyên hiệu quả hơn và mang lại cuộc sống tốt hơn cho những người tham gia.",
 }: AboutBannerProps) {
   return (
-    <section className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat font-body">
+    <section data-section="about-banner" className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat font-body">
       {/* lớp lưới điểm nền rất nhẹ, gợi luống cây / mạch dữ liệu */}
       <div
         aria-hidden

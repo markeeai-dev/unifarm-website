@@ -60,7 +60,7 @@ export default function EcosystemModel() {
   };
 
   return (
-    <section
+    <section data-section="ecosystem-model"
       ref={sectionRef}
       className="relative isolate w-full overflow-hidden py-8 sm:py-10 lg:py-12"
       style={{

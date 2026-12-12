@@ -66,7 +66,7 @@ export default function AboutFarmHero() {
   }, []);
 
   return (
-    <section
+    <section data-section="about-farm-hero"
       ref={sectionRef}
       className="relative overflow-hidden py-16 sm:py-20 lg:py-35"
     >

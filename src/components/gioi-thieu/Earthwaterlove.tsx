@@ -67,7 +67,7 @@ export default function EarthWaterLove() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat">
+    <section data-section="earth-water-love" ref={sectionRef} className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat">
       <div className="mx-auto w-full max-w-[1500px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         {/* Eyebrow + Heading — fade up from below */}
         <div

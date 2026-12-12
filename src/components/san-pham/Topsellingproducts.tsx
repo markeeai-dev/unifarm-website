@@ -313,7 +313,7 @@ export default function TopSellingProducts() {
   const dragOffsetPercent = dragBaseWidth ? (dragX / dragBaseWidth) * 100 : 0;
 
   return (
-    <section className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 sm:py-20 lg:py-15">
+    <section data-section="top-selling-products" className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 sm:py-20 lg:py-15">
       <div
         ref={sectionRef}
         className="mx-auto w-full max-w-none transition-all ease-out"

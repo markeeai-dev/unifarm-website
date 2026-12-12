@@ -23,7 +23,7 @@ export default function HeThongPhanPhoiBanner() {
   }, [introReady]);
 
   return (
-    <section className="relative isolate w-full overflow-hidden">
+    <section data-section="he-thong-phan-phoi-banner" className="relative isolate w-full overflow-hidden">
       <div
         className="relative flex min-h-[100dvh] flex-col items-center justify-center px-6 py-16 text-center sm:min-h-[74vh] sm:py-20"
         style={{

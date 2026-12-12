@@ -79,7 +79,7 @@ export default function AgricultureHero() {
   }, []);
 
   return (
-    <section className="agrihero-section">
+    <section data-section="agri-hero" className="agrihero-section">
       <div className="agrihero-blob-yellow" aria-hidden="true" />
       <div className="agrihero-blob-blue" aria-hidden="true" />
 

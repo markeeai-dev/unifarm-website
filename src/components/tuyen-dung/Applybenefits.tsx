@@ -126,7 +126,7 @@ function BenefitCard({ b, i, t }: { b: Benefit; i: number; t: (s: string) => str
 export default function ApplyBenefits() {
   const { t } = useLanguage();
   return (
-    <section className="bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 md:py-20">
+    <section data-section="apply-benefits" className="bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 md:py-20">
       <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-2xl px-4 text-center sm:px-0" duration={1}>
           <div className="flex items-center justify-center gap-1.5">

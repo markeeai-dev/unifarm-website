@@ -110,7 +110,7 @@ export default function FarmQuotesBanner() {
   };
 
   return (
-    <section ref={sectionRef} className="w-full bg-[#006400]">
+    <section data-section="farm-quotes-banner" ref={sectionRef} className="w-full bg-[#006400]">
       <style>{FONT_IMPORT}</style>
       <div className="relative min-h-[560px] w-full overflow-hidden bg-[#006400] sm:min-h-[680px] lg:min-h-[820px]">
         {/* full-bleed background photo */}

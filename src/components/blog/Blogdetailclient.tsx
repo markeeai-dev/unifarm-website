@@ -73,7 +73,7 @@ export default function BlogDetailClient({ post, related }: { post: BlogPost; re
       `}</style>
 
       {/* ═══════ HERO — cover image as background ═══════ */}
-      <section className="relative overflow-hidden">
+      <section data-section="blog-detail-1" className="relative overflow-hidden">
         {post.cover_image ? (
           <div className="absolute inset-0">
             <Image src={post.cover_image} alt={displayTitle} fill priority className="object-cover" />
@@ -228,7 +228,7 @@ export default function BlogDetailClient({ post, related }: { post: BlogPost; re
       </div>
 
       {/* ═══════ CTA ═══════ */}
-      <section className="relative overflow-hidden py-14" style={{ background: "linear-gradient(160deg, #ffffff 0%, #fffef2 45%, #fffde7 100%)" }}>
+      <section data-section="blog-detail-2" className="relative overflow-hidden py-14" style={{ background: "linear-gradient(160deg, #ffffff 0%, #fffef2 45%, #fffde7 100%)" }}>
         <Particles count={10} light seed={8} />
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           <div
@@ -285,7 +285,7 @@ export default function BlogDetailClient({ post, related }: { post: BlogPost; re
 
       {/* ═══════ RELATED ═══════ */}
       {related.length > 0 && (
-        <section className="relative py-20" style={{ background: "#faf9f4" }}>
+        <section data-section="blog-detail-3" className="relative py-20" style={{ background: "#faf9f4" }}>
           <div className="mx-auto max-w-6xl px-6">
             <div className="mb-4 flex items-center gap-3">
               <div className="flex items-center gap-2">

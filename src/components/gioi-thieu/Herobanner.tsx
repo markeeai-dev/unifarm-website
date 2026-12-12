@@ -51,7 +51,7 @@ export default function HeroBanner() {
   }, [introReady]);
 
   return (
-    <section
+    <section data-section="about-hero-banner"
       className="relative w-full overflow-hidden"
       style={{ minHeight: "860px" }}
       aria-label={t("Giới thiệu Unifarm")}

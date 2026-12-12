@@ -38,7 +38,7 @@ export default function ApplyFAQ() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-14 md:py-20">
+    <section data-section="apply-faq" className="py-14 md:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center" duration={1}>
           <p className="text-sm font-semibold uppercase tracking-wide text-[#006400]">

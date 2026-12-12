@@ -81,7 +81,7 @@ export default function AgroviaHero() {
   };
 
   return (
-    <section className="relative isolate flex min-h-[74vh] w-full flex-col overflow-hidden sm:min-h-[80vh]">
+    <section data-section="agrovia-hero" className="relative isolate flex min-h-[74vh] w-full flex-col overflow-hidden sm:min-h-[80vh]">
       {/* ---------------- BACKGROUND VIDEO ----------------
           Nguồn chỉ có 854x480 (không có bản độ phân giải cao hơn), nên khi
           phủ kín màn hình sẽ hơi mềm — bỏ scale thừa (từng làm mờ thêm) và

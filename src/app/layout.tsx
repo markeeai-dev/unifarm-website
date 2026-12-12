@@ -3,10 +3,12 @@ import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 
 import { siteConfig } from "@/config/site";
+import CdpTracking from "@/components/CdpTracking";
 import CustomCursor from "@/components/Customcursor";
 import HomeTopHeader from "@/components/Hometopheader";
 import SiteIntro from "@/components/Siteintro";
 import SmoothScroll from "@/components/SmoothScroll";
+import { CDP_INIT_SCRIPT } from "@/lib/cdp";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 
 import "./globals.css";
@@ -71,6 +73,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             gtag('js', new Date());
           `}
         </Script>
+        {/* CDP Markee (PostHog) — theo dõi hành vi & nguồn quảng cáo, xem src/lib/cdp.ts */}
+        <Script id="cdp-posthog" strategy="afterInteractive">
+          {CDP_INIT_SCRIPT}
+        </Script>
+        {/* Chatwoot (Markee Chat) — widget chatbot nổi góc dưới phải */}
+        <Script id="chatwoot-widget" strategy="afterInteractive">
+          {`
+            window.chatwootSettings = { locale: 'vi', position: 'right' };
+            (function(d,t) {
+              var BASE_URL = 'https://chat.markeeai.com';
+              var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+              g.src = BASE_URL + '/packs/js/sdk.js';
+              g.async = true;
+              s.parentNode.insertBefore(g, s);
+              g.onload = function() {
+                window.chatwootSDK.run({
+                  websiteToken: 'ZaqYG36w6TQUe42T7rx1za5q',
+                  baseUrl: BASE_URL
+                });
+              };
+            })(document, 'script');
+          `}
+        </Script>
       </head>
       <body className="min-h-full flex flex-col">
         {/* Google Tag Manager (noscript) — fallback khi trình duyệt tắt JS */}
@@ -95,6 +120,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <LanguageProvider>
           <SmoothScroll />
+          <CdpTracking />
           <SiteIntro />
           <CustomCursor />
           <HomeTopHeader />

@@ -30,7 +30,7 @@ export default function KnowledgeBanner() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative isolate flex min-h-[90vh] flex-col justify-center overflow-hidden bg-[#eaf7ff]">
+    <section data-section="knowledge-banner" className="relative isolate flex min-h-[90vh] flex-col justify-center overflow-hidden bg-[#eaf7ff]">
       {/* Background — nông sản xanh */}
       <div className="absolute inset-0 -z-20">
         <Image

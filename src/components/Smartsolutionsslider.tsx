@@ -184,7 +184,7 @@ export default function SmartSolutionsSlider() {
   const dragOffsetPercent = dragBaseWidth ? (dragX / dragBaseWidth) * 100 : 0;
 
   return (
-    <section className="bg-cream py-16">
+    <section data-section="smart-solutions-slider" className="bg-cream py-16">
       <div className="mx-auto w-full max-w-[1500px] px-6 md:px-10">
         {/* ============================================================ */}
         {/* Title / subtitle row                                         */}

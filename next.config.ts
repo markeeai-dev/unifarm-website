@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
       // sách blog mới.
       { source: "/tin-tuc/:path*", destination: "/blog", permanent: true },
       { source: "/goc-chia-se/:path*", destination: "/blog", permanent: true },
+      { source: "/chia-se/:path*", destination: "/blog", permanent: true },
 
       // Các kiểu URL sản phẩm cũ (WooCommerce + custom post type cũ hơn) —
       // không còn trang chi tiết tương ứng, đưa về trang danh sách sản phẩm.

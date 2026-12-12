@@ -18,7 +18,7 @@ export default function NgheNghiepHeroBanner() {
 
   return (
     <div className="w-full">
-      <section className="relative isolate w-full overflow-hidden">
+      <section data-section="nghe-nghiep-hero-banner" className="relative isolate w-full overflow-hidden">
         <div
           className="relative flex flex-col items-center justify-center px-5 py-16 text-center sm:px-6 sm:py-20"
           style={{

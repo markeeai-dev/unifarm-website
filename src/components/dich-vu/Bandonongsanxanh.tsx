@@ -263,7 +263,7 @@ export default function BanDoNongSanXanh() {
   }
 
   return (
-    <section
+    <section data-section="ban-do-nong-san-xanh"
       id="ban-do"
       ref={sectionRef}
       className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-20 sm:py-28"

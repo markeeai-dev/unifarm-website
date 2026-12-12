@@ -91,7 +91,7 @@ function PathColumn({
 export default function LoTrinh() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 md:py-24">
+    <section data-section="lo-trinh" className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 md:py-24">
       <div className="pointer-events-none absolute -right-32 top-20 h-[420px] w-[420px] rounded-full bg-[#87CEFA]/15 blur-[110px]" />
       <div className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[#FFFACD]/50 blur-[110px]" />
 

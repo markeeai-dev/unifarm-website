@@ -804,7 +804,7 @@ export default function StatsSectionPreview() {
   const [headRef, headInView] = useInView(0.4);
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-20 sm:py-24">
+    <section data-section="stats-section-preview" className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-20 sm:py-24">
       {/* nền trang trí mờ */}
       <div
         className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full opacity-30 blur-3xl"

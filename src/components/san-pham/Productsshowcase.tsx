@@ -267,7 +267,7 @@ export default function ProductsShowcase({ products }: { products: Product[] }) 
   }
 
   return (
-    <section id="products" ref={sectionRef} className="w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat">
+    <section data-section="products-showcase" id="products" ref={sectionRef} className="w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat">
       <style>{`
         @keyframes ps-fadeUp {
           from { opacity: 0; transform: translateY(20px); }

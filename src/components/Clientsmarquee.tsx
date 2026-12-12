@@ -107,7 +107,7 @@ export default function ClientsMarquee() {
   }, []);
 
   return (
-    <section
+    <section data-section="clients-marquee"
       ref={sectionRef}
       className="relative w-full overflow-hidden py-14 sm:py-20"
     >

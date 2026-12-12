@@ -82,7 +82,7 @@ export default function NhaMayQuyTrinh() {
   const { t } = useLanguage();
 
   return (
-    <section
+    <section data-section="nha-may-quy-trinh"
       id="quy-trinh-san-xuat"
       className="relative w-full overflow-hidden bg-white bg-[url('/images/nen_trang.png')] bg-repeat py-16 sm:py-20"
     >

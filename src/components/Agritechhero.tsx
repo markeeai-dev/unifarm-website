@@ -82,7 +82,7 @@ const CHECKLIST = ["Giống → Canh tác → Công nghệ → Tiêu chuẩn →
 export default function AgriTechHero() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-20 md:py-28">
+    <section data-section="agritech-hero" className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-20 md:py-28">
       {/* Khối trang trí nền */}
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#FFFACD] blur-3xl" />

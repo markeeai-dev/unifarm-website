@@ -125,7 +125,7 @@ export default function SanPhamHero() {
       `}</style>
 
       {/* HERO VIDEO */}
-      <section className="relative isolate w-full overflow-hidden bg-[#163d20]">
+      <section data-section="san-pham-hero" className="relative isolate w-full overflow-hidden bg-[#163d20]">
         {/* Ảnh dự phòng khi video chưa tải */}
         <Image
           src={POSTER}

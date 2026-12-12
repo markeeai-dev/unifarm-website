@@ -107,7 +107,7 @@ export default function CompetitiveCapability() {
   };
 
   return (
-    <section
+    <section data-section="competitive-capability"
       ref={sectionRef}
       className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-14 sm:py-16 lg:py-20"
     >

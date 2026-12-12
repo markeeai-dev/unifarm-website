@@ -51,7 +51,7 @@ export default function PhilosophySection() {
   }, []);
 
   return (
-  <section
+  <section data-section="philosophy-section"
     ref={ref}
     className="relative flex w-full flex-col overflow-hidden py-12 sm:flex-row sm:py-16 lg:py-20"
   >

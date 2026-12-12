@@ -19,7 +19,7 @@ export default function NhaMayThongSo() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat pb-0 pt-0">
+    <section data-section="nha-may-thong-so" className="relative w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat pb-0 pt-0">
       <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-10">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: -40 }}

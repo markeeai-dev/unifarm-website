@@ -63,8 +63,14 @@ export default async function ProductDetailPage({ params }: Params) {
 
   // JSON-LD giúp Google hiểu đây là trang sản phẩm khi index — không bắt
   // buộc nhưng tăng cơ hội hiện rich result (giá, ảnh...) trên kết quả tìm
-  // kiếm. Không khai báo `availability` vì `supply_status` là text tự do
-  // (vd. "Theo mùa vụ"), không map chắc chắn được sang enum của schema.org.
+  // kiếm. Google yêu cầu Product phải có ít nhất 1 trong 3 trường offers/
+  // review/aggregateRating — trang không có review/rating thật (tránh bịa
+  // số liệu), nên luôn khai báo `offers`. Khi sản phẩm chưa có giá công khai
+  // (liên hệ báo giá) thì bỏ trống `price` thay vì bịa số, chỉ khai báo
+  // `availability` (sản phẩm đang được chào bán/liên hệ được, không phải
+  // ngừng kinh doanh). Không khai báo `availability` theo `supply_status`
+  // vì đây là text tự do (vd. "Theo mùa vụ"), không map chắc chắn được sang
+  // enum của schema.org.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -73,14 +79,13 @@ export default async function ProductDetailPage({ params }: Params) {
     image: product.gallery?.length ? product.gallery : product.image ? [product.image] : undefined,
     sku: product.id,
     brand: { "@type": "Brand", name: siteConfig.name },
-    ...(product.price > 0 && {
-      offers: {
-        "@type": "Offer",
-        url: `${siteConfig.url}/san-pham/${product.slug}`,
-        priceCurrency: "VND",
-        price: product.price,
-      },
-    }),
+    offers: {
+      "@type": "Offer",
+      url: `${siteConfig.url}/san-pham/${product.slug}`,
+      priceCurrency: "VND",
+      availability: "https://schema.org/InStock",
+      ...(product.price > 0 && { price: product.price }),
+    },
   };
 
   return (

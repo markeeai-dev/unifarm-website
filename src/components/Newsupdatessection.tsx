@@ -365,7 +365,7 @@ useEffect(() => {
 }, [isMobile]);
 
   return (
-  <section
+  <section data-section="news-updates-section"
     ref={sectionRef}
     className="w-full bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
   >

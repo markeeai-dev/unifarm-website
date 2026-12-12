@@ -13,7 +13,7 @@ const STEP_ICONS = [Wrench, Gauge, Gem, Wallet];
 export default function KyNangThuNhap() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-[#06301B] py-16 md:py-20">
+    <section data-section="ky-nang-thu-nhap" className="relative overflow-hidden bg-[#06301B] py-16 md:py-20">
       <div className="absolute inset-0">
         <Image
           src="/images/UNIFARM/1787207482427_1582751505492234802_4935324150679931320_939749211a6e5c72f28397e7e138b486.jpg"

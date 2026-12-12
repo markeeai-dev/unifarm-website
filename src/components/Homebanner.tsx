@@ -105,7 +105,7 @@ export default function HomeBanner() {
   const line2Delay = Array.from(t(slide.titleLine1)).length * CHAR_STAGGER_MS + 100;
 
   return (
-    <section
+    <section data-section="home-banner"
       className={`relative flex min-h-[90vh] w-full items-center overflow-hidden ${
         introReady ? "" : "banner-anim-paused"
       }`}

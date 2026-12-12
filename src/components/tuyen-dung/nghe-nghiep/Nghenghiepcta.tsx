@@ -9,7 +9,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 export default function NgheNghiepCTA() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-[#006400] py-24 text-center md:py-28">
+    <section data-section="nghe-nghiep-cta" className="relative overflow-hidden bg-[#006400] py-24 text-center md:py-28">
       <motion.div
         className="absolute inset-0"
         initial={{ scale: 1.12 }}

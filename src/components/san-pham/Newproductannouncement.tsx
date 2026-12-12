@@ -104,7 +104,7 @@ export default function NewProductAnnouncement() {
   if (!UPCOMING_PRODUCT) return null;
 
   return (
-    <section ref={sectionRef} className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_trang.png')] bg-repeat">
+    <section data-section="new-product-announcement" ref={sectionRef} className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_trang.png')] bg-repeat">
       <style>{`
         @keyframes decor-float {
           0%, 100% { transform: translateY(0) rotate(0deg); }

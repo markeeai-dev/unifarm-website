@@ -143,7 +143,7 @@ export default function HanhTrinhNongSanXanh() {
   const lineProgress = useSpring(scrollYProgress, { stiffness: 260, damping: 32, mass: 0.15 });
 
   return (
-    <section
+    <section data-section="hanh-trinh-nong-san-xanh"
       id="hanh-trinh"
       className="relative w-full overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-20 sm:py-28"
     >

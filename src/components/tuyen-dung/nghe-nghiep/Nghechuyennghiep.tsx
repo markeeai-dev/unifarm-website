@@ -28,7 +28,7 @@ export default function NgheChuyenNghiep() {
   const { t } = useLanguage();
 
   return (
-    <section
+    <section data-section="nghe-chuyen-nghiep"
       id="nghe-chuyen-nghiep"
       className="relative isolate overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-14 sm:py-20 lg:py-24"
     >

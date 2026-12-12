@@ -31,7 +31,7 @@ export default function TuyenDungHero() {
   return (
     <div className="w-full">
       {/* ================= HERO ================= */}
-      <section className="relative isolate w-full overflow-hidden">
+      <section data-section="tuyen-dung-hero" className="relative isolate w-full overflow-hidden">
         {/* ================= NỘI DUNG HERO ================= */}
         <div
           className="relative flex flex-col items-center justify-center px-6 py-16 text-center sm:py-20"

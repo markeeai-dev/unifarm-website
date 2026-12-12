@@ -146,7 +146,7 @@ export default function DuanTruCot() {
   const image = TAB_IMAGES[tab.id];
 
   return (
-    <section
+    <section data-section="du-an-tru-cot"
       id="tru-cot"
       className="relative w-full overflow-visible bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-14 sm:overflow-hidden sm:py-28"
     >

@@ -80,7 +80,7 @@ export default function SmartFarmingShowcase() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="w-full px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+    <section data-section="smart-farming-showcase" ref={sectionRef} className="w-full px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <style>{FONT_IMPORT}</style>
 
       <div className="mx-auto grid w-full max-w-[1500px] grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-5">

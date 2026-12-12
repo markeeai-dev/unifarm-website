@@ -46,7 +46,7 @@ const CIRCLE_R = 32; // % của chiều rộng container
 export default function VongTronTriThuc() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 lg:py-24">
+    <section data-section="vong-tron-tri-thuc" className="relative overflow-hidden bg-[#fffde7] bg-[url('/images/nen_vang.jpg')] bg-repeat py-16 lg:py-24">
       <div className="pointer-events-none absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-[#FFFACD]/50 blur-[110px]" />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[#87CEFA]/15 blur-[110px]" />
 
