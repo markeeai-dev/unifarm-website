@@ -122,7 +122,7 @@ export default function SocialFloat() {
   return (
     <div
       data-social-float
-      className={`fixed bottom-4 right-3 z-40 flex flex-col items-end gap-2 transition-all duration-500 ease-out sm:bottom-6 sm:right-6 sm:gap-3 ${
+      className={`fixed bottom-20 right-3 z-40 flex flex-col items-end gap-2 transition-all duration-500 ease-out sm:bottom-28 sm:right-6 sm:gap-3 ${
         visible ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0 pointer-events-none"
       }`}
     >
