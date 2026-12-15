@@ -33,6 +33,7 @@ type Option = {
   cta: string;
   href: string;
   external?: boolean;
+  noLink?: boolean;
 };
 
 const OPTIONS: Option[] = [
@@ -50,10 +51,11 @@ const OPTIONS: Option[] = [
     title: "Tinh bột kháng",
     desc: "Dòng sản phẩm chế biến sâu từ chuối xanh, hướng đến thực phẩm tốt cho sức khoẻ — đang trong giai đoạn hoàn thiện mô hình.",
     image: "/images/UNIFARM/buong-chuoi.jpg",
-    tag: "Website chính thức",
+    tag: "Sắp ra mắt",
     cta: "Khám phá Tinh bột kháng",
     href: "https://tinh-bot-khang.vercel.app/",
     external: true,
+    noLink: true,
   },
 ];
 
@@ -86,6 +88,13 @@ export default function DuanLinhVuc() {
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-2">
           {OPTIONS.map((opt, i) => {
+            const Wrapper = opt.noLink ? "div" : Link;
+            const wrapperProps = opt.noLink
+              ? {}
+              : {
+                  href: opt.href,
+                  ...(opt.external ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+                };
             return (
               <motion.div
                 key={opt.id}
@@ -94,10 +103,11 @@ export default function DuanLinhVuc() {
                 viewport={VIEWPORT}
                 transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
               >
-                <Link
-                  href={opt.href}
-                  {...(opt.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group relative block overflow-hidden rounded-3xl shadow-[0_25px_60px_-30px_rgba(6,59,36,0.4)]"
+                <Wrapper
+                  {...wrapperProps}
+                  className={`group relative block overflow-hidden rounded-3xl shadow-[0_25px_60px_-30px_rgba(6,59,36,0.4)] ${
+                    opt.noLink ? "cursor-default" : ""
+                  }`}
                 >
                   <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
                     <Image
@@ -124,16 +134,18 @@ export default function DuanLinhVuc() {
                         {t(opt.desc)}
                       </p>
 
-                      <span
-                        className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide transition-all group-hover:gap-3"
-                        style={{ color: C.cream }}
-                      >
-                        {t(opt.cta)}
-                        <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
-                      </span>
+                      {!opt.noLink && (
+                        <span
+                          className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide transition-all group-hover:gap-3"
+                          style={{ color: C.cream }}
+                        >
+                          {t(opt.cta)}
+                          <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+                        </span>
+                      )}
                     </div>
                   </div>
-                </Link>
+                </Wrapper>
               </motion.div>
             );
           })}

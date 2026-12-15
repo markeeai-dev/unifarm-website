@@ -50,7 +50,7 @@ const NAV_LINKS: NavItem[] = [
     href: "/du-an-hop-tac",
     children: [
       { label: "Nhà máy chế biến", href: "/du-an-hop-tac/nha-may-che-bien" },
-      { label: "Tinh bột kháng", href: "https://tinh-bot-khang.vercel.app/", external: true },
+      // { label: "Tinh bột kháng", href: "https://tinh-bot-khang.vercel.app/", external: true },
     ],
   },
   // {

@@ -47,6 +47,25 @@ function YoutubeGlyph(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+function ZaloGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor" />
+      <text
+        x="12"
+        y="15.5"
+        textAnchor="middle"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="#063B24"
+        fontFamily="Arial, sans-serif"
+      >
+        Zalo
+      </text>
+    </svg>
+  );
+}
+
 const CHANNELS = [
   {
     label: "Facebook",
@@ -82,6 +101,11 @@ const CHANNELS = [
     label: "Gọi ngay",
     href: "tel:+840833780126",
     icon: Phone,
+  },
+  {
+    label: "Zalo",
+    href: "https://zalo.me/0833780126",
+    icon: ZaloGlyph,
   },
 ];
 
