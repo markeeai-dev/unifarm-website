@@ -8,6 +8,7 @@
  *   riêng của TBK; tạm thời hiện badge "Sắp ra mắt", không có link.
  */
 
+import type { ElementType } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -88,7 +89,7 @@ export default function DuanLinhVuc() {
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-2">
           {OPTIONS.map((opt, i) => {
-            const Wrapper = opt.noLink ? "div" : Link;
+            const Wrapper: ElementType = opt.noLink ? "div" : Link;
             const wrapperProps = opt.noLink
               ? {}
               : {
