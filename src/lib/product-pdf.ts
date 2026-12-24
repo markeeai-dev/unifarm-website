@@ -105,7 +105,7 @@ export async function downloadProductPdf(
         : ''
     }
     <div style="border-top:1px solid #ddd;padding-top:14px;font-size:11px;color:#777;">
-      <div>Unifarm — (0274) 3889887 — info@unifarm.com.vn</div>
+      <div>Unifarm — 0833 780 126 — unifarmkeyhome@gmail.com</div>
       <div>158, Đường Ngô Gia Tự, Phường Thủ Dầu Một, Tp. Hồ Chí Minh</div>
     </div>
   `;

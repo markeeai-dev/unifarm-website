@@ -30,6 +30,16 @@ async function getRelated(post: BlogPost) {
   return rows;
 }
 
+async function getPopular(excludeId: string) {
+  const rows = (await sql`
+    SELECT * FROM blog_posts
+    WHERE status = 'published' AND id != ${excludeId}
+    ORDER BY view_count DESC NULLS LAST, published_at DESC
+    LIMIT 5
+  `) as BlogPost[];
+  return rows;
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
@@ -47,6 +57,7 @@ export default async function BlogDetailPage({ params }: Params) {
   if (!post) notFound();
 
   const related = await getRelated(post);
+  const popular = await getPopular(post.id);
 
   sql`UPDATE blog_posts SET view_count = view_count + 1 WHERE id = ${post.id}`.catch(() => {});
 
@@ -71,7 +82,7 @@ export default async function BlogDetailPage({ params }: Params) {
       <SocialFloat />
       <ScrollToTopButton />
       <main className="flex-1">
-        <BlogDetailClient post={post} related={related} />
+        <BlogDetailClient post={post} related={related} popular={popular} />
       </main>
       <Footer />
     </div>

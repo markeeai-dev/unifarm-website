@@ -181,13 +181,13 @@ export default function Footer() {
                 <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#87cefa]" fill="currentColor">
                   <path d="M6.6 10.8c1.4 2.7 3.6 5 6.4 6.4l2.1-2.1c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.8 21 3 13.2 3 3.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" />
                 </svg>
-                (0274) 3889887
+                0833 780 126
               </li>
               <li className="flex items-center gap-2">
                 <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#87cefa]" fill="currentColor">
                   <path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5 7.8 5.7L19.8 6H4.2ZM20 8.1l-7.4 5.4a1 1 0 0 1-1.2 0L4 8.1V18h16V8.1Z" />
                 </svg>
-                info@unifarm.com.vn
+                unifarmkeyhome@gmail.com
               </li>
               <li>MST: 3701528386 — Ngày thành lập: 12/06/2009</li>
             </ul>

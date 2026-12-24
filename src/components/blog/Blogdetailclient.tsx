@@ -1,15 +1,15 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import { useEffect } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowLeft, CalendarDays, Eye, User, Clock, Sparkles } from "lucide-react";
+import { ArrowLeft, CalendarDays, Eye, User, Clock, Sparkles, ListTree, TrendingUp, Phone } from "lucide-react";
 import type { BlogPost } from "@/lib/db";
 import { TAG_COLOR, DEFAULT_TAG_COLOR } from "@/lib/blog-tags";
 import { Particles, BLOG_DECOR_KEYFRAMES } from "./Decor";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getLenis } from "@/components/SmoothScroll";
 
 function stripHtml(html: string) {
   return html.replace(/<[^>]*>/g, " ");
@@ -20,18 +20,57 @@ function readingTime(html: string) {
   return Math.max(1, Math.ceil(text.trim().split(/\s+/).filter(Boolean).length / 200));
 }
 
-export default function BlogDetailClient({ post, related }: { post: BlogPost; related: BlogPost[] }) {
-  const { tr } = useLanguage();
+function toSlug(text: string) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [post.slug]);
+// Gắn id vào từng <h2> trong nội dung bài viết để mục lục bên trái có thể
+// nhảy tới đúng vị trí — làm trong cùng 1 lần duyệt để id luôn khớp giữa
+// nội dung render ra và danh sách mục lục.
+function injectHeadingIds(html: string) {
+  const headings: { id: string; text: string }[] = [];
+  const seen = new Map<string, number>();
+  const result = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (full, attrs: string, inner: string) => {
+    const text = stripHtml(inner).trim();
+    if (!text) return full;
+    let slug = toSlug(text) || `section-${headings.length + 1}`;
+    const count = seen.get(slug) ?? 0;
+    seen.set(slug, count + 1);
+    if (count > 0) slug = `${slug}-${count}`;
+    headings.push({ id: slug, text });
+    if (/\bid=/.test(attrs)) return full;
+    return `<h2${attrs} id="${slug}">${inner}</h2>`;
+  });
+  return { html: result, headings };
+}
+
+export default function BlogDetailClient({ post, related, popular = [] }: { post: BlogPost; related: BlogPost[]; popular?: BlogPost[] }) {
+  const { tr } = useLanguage();
 
   const mins = readingTime(post.content);
   const displayTitle = tr(post.translations, "title", post.title);
   const displayExcerpt = tr(post.translations, "excerpt", post.excerpt);
   const displayTag = tr(post.translations, "tag", post.tag);
   const displayContent = tr(post.translations, "content", post.content);
+  const { html: processedContent, headings } = useMemo(() => injectHeadingIds(displayContent), [displayContent]);
+
+  function handleTocClick(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (!el) return;
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(el, { offset: -100, duration: 1.1 });
+    else el.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", `#${id}`);
+  }
 
   return (
     <main className="min-h-screen text-gray-900">
@@ -47,7 +86,7 @@ export default function BlogDetailClient({ post, related }: { post: BlogPost; re
         .blog-content { line-height: 1.85; color: #4b5563; font-size: 17px; }
         .blog-content p { margin: 0.9rem 0; }
         .blog-content h1 { font-size: 32px; font-weight: 900; color: #06301B; margin: 2rem 0 1rem; line-height: 1.3; }
-        .blog-content h2 { font-size: 26px; font-weight: 800; color: #06301B; margin: 1.75rem 0 0.9rem; line-height: 1.35; }
+        .blog-content h2 { font-size: 26px; font-weight: 800; color: #06301B; margin: 1.75rem 0 0.9rem; line-height: 1.35; scroll-margin-top: 100px; }
         .blog-content h3 { font-size: 21px; font-weight: 700; color: #06301B; margin: 1.5rem 0 0.75rem; }
         .blog-content h4 { font-size: 18px; font-weight: 700; color: #06301B; margin: 1.25rem 0 0.6rem; }
         .blog-content ul { padding-left: 1.4rem; margin: 1rem 0; list-style: disc; }
@@ -63,7 +102,7 @@ export default function BlogDetailClient({ post, related }: { post: BlogPost; re
         .blog-content code { background: #f1f5f9; color: #006400; padding: 2px 7px; border-radius: 6px; font-family: monospace; font-size: 0.85em; }
         .blog-content pre { background: #06301B; color: #e2e8f0; padding: 1.1rem 1.3rem; border-radius: 12px; overflow: auto; margin: 1.25rem 0; }
         .blog-content pre code { background: none; color: inherit; padding: 0; }
-        .blog-content img { max-width: 100%; height: auto; border-radius: 14px; margin: 1.5rem auto; display: block; }
+        .blog-content img { width: 100%; max-width: 100%; height: auto; border-radius: 14px; margin: 1.5rem auto; display: block; }
         .blog-content iframe, .blog-content video { max-width: 100%; border-radius: 14px; margin: 1.5rem auto; display: block; }
         .blog-content div[data-youtube-video] { display: flex; justify-content: center; margin: 1.5rem 0; }
         .blog-content hr { border: none; border-top: 2px solid rgba(0,100,0,0.12); margin: 2rem 0; }
@@ -193,36 +232,110 @@ export default function BlogDetailClient({ post, related }: { post: BlogPost; re
             backgroundSize: "56px 56px",
           }}
         />
-        <div className="relative z-10 mx-auto max-w-3xl px-5 py-16 sm:px-8">
-          <motion.article
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="blog-content"
-            dangerouslySetInnerHTML={{ __html: displayContent }}
-          />
+        <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[220px_minmax(0,1fr)_280px] lg:items-start">
+            {/* ─── Mục lục ─── */}
+            {headings.length > 0 && (
+              <aside className="hidden lg:block">
+                <div className="sticky top-28">
+                  <p className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#006400]">
+                    <ListTree className="h-3.5 w-3.5" /> Mục lục
+                  </p>
+                  <nav className="max-h-[calc(100vh-10rem)] space-y-0.5 overflow-y-auto border-l-2 border-[#006400]/10 pl-4">
+                    {headings.map((h) => (
+                      <a
+                        key={h.id}
+                        href={`#${h.id}`}
+                        onClick={(e) => handleTocClick(e, h.id)}
+                        className="block py-1.5 text-[13px] leading-snug text-gray-500 transition hover:text-[#006400]"
+                      >
+                        {h.text}
+                      </a>
+                    ))}
+                  </nav>
+                </div>
+              </aside>
+            )}
 
-          <div className="mt-14 flex flex-wrap items-center justify-between gap-4 pt-8" style={{ borderTop: "2px solid rgba(0,100,0,0.08)" }}>
-            <div className="flex items-center gap-3">
-              <div
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                style={{ background: "linear-gradient(135deg, #006400, #0B7A0B)", boxShadow: "0 6px 18px rgba(0,100,0,0.35)" }}
-              >
-                <User className="h-5 w-5 text-white" />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-gray-900">{post.author}</p>
-                <p className="text-[11px] text-gray-400">Biên tập bởi Unifarm</p>
+            {/* ─── Nội dung ─── */}
+            <div className={headings.length === 0 ? "lg:col-span-2" : ""}>
+              <motion.article
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7 }}
+                className="blog-content"
+                dangerouslySetInnerHTML={{ __html: processedContent }}
+              />
+
+              <div className="mt-14 flex flex-wrap items-center justify-between gap-4 pt-8" style={{ borderTop: "2px solid rgba(0,100,0,0.08)" }}>
+                <div className="flex items-center gap-3">
+                  <div
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+                    style={{ background: "linear-gradient(135deg, #006400, #0B7A0B)", boxShadow: "0 6px 18px rgba(0,100,0,0.35)" }}
+                  >
+                    <User className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-gray-900">{post.author}</p>
+                    <p className="text-[11px] text-gray-400">Biên tập bởi Unifarm</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4 text-xs text-gray-400">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Eye className="h-3.5 w-3.5" /> {(post.view_count || 0).toLocaleString()} lượt xem
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5" /> {mins} phút đọc
+                  </span>
+                </div>
               </div>
             </div>
-            <div className="flex items-center gap-4 text-xs text-gray-400">
-              <span className="inline-flex items-center gap-1.5">
-                <Eye className="h-3.5 w-3.5" /> {(post.view_count || 0).toLocaleString()} lượt xem
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5" /> {mins} phút đọc
-              </span>
-            </div>
+
+            {/* ─── Sidebar ─── */}
+            <aside className="hidden lg:block">
+              <div className="sticky top-28 space-y-6">
+                {popular.length > 0 && (
+                  <div className="rounded-2xl p-5" style={{ background: "#faf9f4", border: "1px solid rgba(0,100,0,0.08)" }}>
+                    <p className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#006400]">
+                      <TrendingUp className="h-3.5 w-3.5" /> Bài viết nổi bật
+                    </p>
+                    <div className="space-y-4">
+                      {popular.map((p) => {
+                        const pTitle = tr(p.translations, "title", p.title);
+                        return (
+                          <Link key={p.id} href={`/blog/${p.slug}`} className="group flex gap-3">
+                            <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg">
+                              {p.cover_image ? (
+                                <Image src={p.cover_image} alt={pTitle} fill sizes="80px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                              ) : (
+                                <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #fffef0, #fffacd)" }} />
+                              )}
+                            </div>
+                            <p className="line-clamp-3 text-[13px] font-semibold leading-snug text-gray-800 transition group-hover:text-[#006400]">
+                              {pTitle}
+                            </p>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                <div className="rounded-2xl p-5 text-white" style={{ background: "linear-gradient(135deg, #06301B, #0B7A0B)" }}>
+                  <p className="mb-2 text-sm font-bold">Cần tư vấn thêm?</p>
+                  <p className="mb-4 text-[12px] leading-relaxed text-white/70">
+                    Liên hệ Unifarm để được hỗ trợ về sản phẩm và cơ hội hợp tác xuất khẩu.
+                  </p>
+                  <a
+                    href="tel:+840833780126"
+                    className="flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-bold transition hover:bg-white/20"
+                    style={{ background: "rgba(255,255,255,0.12)" }}
+                  >
+                    <Phone className="h-4 w-4" /> 0833 780 126
+                  </a>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </div>

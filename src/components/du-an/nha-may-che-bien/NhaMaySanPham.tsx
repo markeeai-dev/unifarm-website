@@ -147,7 +147,7 @@ export default function NhaMaySanPham() {
                     <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-1" strokeWidth={2.5} />
                   </Link>
                   <a
-                    href="tel:02743889887"
+                    href="tel:+840833780126"
                     aria-label={t("Gọi hotline Unifarm")}
                     className="flex h-[50px] w-full shrink-0 items-center justify-center gap-2 rounded-full border-2 text-sm font-bold transition-colors duration-300 hover:bg-[#f2f9ee] sm:w-[50px]"
                     style={{ borderColor: `${C.forest}26`, color: C.forest }}

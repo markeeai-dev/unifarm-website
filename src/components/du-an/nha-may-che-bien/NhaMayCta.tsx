@@ -95,7 +95,7 @@ export default function NhaMayCta() {
           </p>
 
           <a
-            href="tel:02743889887"
+            href="tel:+840833780126"
             className="group mt-5 flex items-center gap-3.5 border-b pb-4 transition-opacity hover:opacity-80"
             style={{ borderColor: "rgba(255,255,255,0.12)" }}
           >
@@ -104,12 +104,12 @@ export default function NhaMayCta() {
             </span>
             <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-white/55">{t("Hotline")}</p>
-              <p className="text-base font-bold text-white">(0274) 3889887</p>
+              <p className="text-base font-bold text-white">0833 780 126</p>
             </div>
           </a>
 
           <a
-            href="mailto:info@unifarm.com.vn"
+            href="mailto:unifarmkeyhome@gmail.com"
             className="group mt-4 flex items-center gap-3.5 transition-opacity hover:opacity-80"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgba(255,255,255,0.1)" }}>
@@ -117,7 +117,7 @@ export default function NhaMayCta() {
             </span>
             <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-white/55">{t("Email")}</p>
-              <p className="truncate text-base font-bold text-white">info@unifarm.com.vn</p>
+              <p className="truncate text-base font-bold text-white">unifarmkeyhome@gmail.com</p>
             </div>
           </a>
         </motion.div>
