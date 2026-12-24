@@ -8,6 +8,7 @@ import { TAG_OPTIONS } from "@/lib/blog-tags";
 import { SingleImageUploader } from "@/components/admin/ImageUploader";
 import RichTextEditor from "@/components/admin/RichTextEditor";
 import { Card, Field, FormActions, inputClass } from "@/components/admin/ui";
+import { SeoScoreCard } from "@/components/admin/SeoScoreCard";
 import BlogDetailClient from "@/components/blog/Blogdetailclient";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 
@@ -34,6 +35,7 @@ export default function BlogForm({ post }: { post?: BlogPost }) {
     status: post?.status ?? "draft",
     is_featured: post?.is_featured ?? false,
   });
+  const [focusKeyword, setFocusKeyword] = useState("");
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
@@ -186,6 +188,14 @@ export default function BlogForm({ post }: { post?: BlogPost }) {
           required
         />
       </Card>
+
+      <SeoScoreCard
+        title={values.title}
+        excerpt={values.excerpt}
+        content={values.content}
+        focusKeyword={focusKeyword}
+        onFocusKeywordChange={setFocusKeyword}
+      />
 
       <Card
         icon={<Eye size={18} strokeWidth={2} />}
