@@ -299,21 +299,39 @@ export default function BlogDetailClient({ post, related, popular = [] }: { post
                     <p className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#006400]">
                       <TrendingUp className="h-3.5 w-3.5" /> Bài viết nổi bật
                     </p>
-                    <div className="space-y-4">
-                      {popular.map((p) => {
+                    <div className="space-y-1">
+                      {popular.map((p, i) => {
                         const pTitle = tr(p.translations, "title", p.title);
+                        const pTag = tr(p.translations, "tag", p.tag);
+                        const ptc = TAG_COLOR[p.tag] ?? DEFAULT_TAG_COLOR;
                         return (
-                          <Link key={p.id} href={`/blog/${p.slug}`} className="group flex gap-3">
-                            <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg">
+                          <Link
+                            key={p.id}
+                            href={`/blog/${p.slug}`}
+                            className="group flex gap-3 rounded-xl p-2 transition-colors hover:bg-white"
+                            style={i > 0 ? { borderTop: "1px solid rgba(0,100,0,0.08)" } : undefined}
+                          >
+                            <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl shadow-sm">
                               {p.cover_image ? (
-                                <Image src={p.cover_image} alt={pTitle} fill sizes="80px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                                <Image src={p.cover_image} alt={pTitle} fill sizes="96px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
                               ) : (
                                 <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #fffef0, #fffacd)" }} />
                               )}
+                              <span
+                                className="absolute left-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-black text-white"
+                                style={{ background: "rgba(6,48,27,0.75)", backdropFilter: "blur(4px)" }}
+                              >
+                                {i + 1}
+                              </span>
                             </div>
-                            <p className="line-clamp-3 text-[13px] font-semibold leading-snug text-gray-800 transition group-hover:text-[#006400]">
-                              {pTitle}
-                            </p>
+                            <div className="flex min-w-0 flex-col justify-center gap-1.5">
+                              <span className="w-fit rounded-md px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider" style={{ background: ptc.bg, color: ptc.text }}>
+                                {pTag}
+                              </span>
+                              <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-gray-800 transition group-hover:text-[#006400]">
+                                {pTitle}
+                              </p>
+                            </div>
                           </Link>
                         );
                       })}
