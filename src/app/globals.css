@@ -162,12 +162,7 @@
 }
 
 html {
-  /* Chỉ chặn tràn ngang — khai báo overflow-y rõ ràng để trình duyệt không
-     tự suy ra overflow-y: auto (mặc định khi chỉ set overflow-x), vì điều
-     đó biến html/body thành scroll container riêng và làm hỏng
-     position: sticky của các phần tử con (vd: mục lục, sidebar blog). */
   overflow-x: clip;
-  overflow-y: visible;
 }
 
 body {
@@ -177,7 +172,6 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   overflow-x: clip;
-  overflow-y: visible;
 }
 
 /* Ẩn tức thì overlay intro nếu đã xem trong tab này rồi (đánh dấu bởi

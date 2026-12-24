@@ -32,13 +32,15 @@ function toSlug(text: string) {
     .replace(/^-+|-+$/g, "");
 }
 
-// Gắn id vào từng <h2> trong nội dung bài viết để mục lục bên trái có thể
-// nhảy tới đúng vị trí — làm trong cùng 1 lần duyệt để id luôn khớp giữa
-// nội dung render ra và danh sách mục lục.
-function injectHeadingIds(html: string) {
+// Gắn id vào từng tiêu đề mục trong nội dung bài viết để mục lục bên trái
+// có thể nhảy tới đúng vị trí — làm trong cùng 1 lần duyệt để id luôn khớp
+// giữa nội dung render ra và danh sách mục lục. Ưu tiên <h2>; các bài cũ
+// (vd. tin tức sưu tầm) chỉ dùng <h3> làm tiêu đề mục thì dùng <h3> thay thế.
+function injectHeadingIdsForTag(html: string, tag: "h2" | "h3") {
   const headings: { id: string; text: string }[] = [];
   const seen = new Map<string, number>();
-  const result = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (full, attrs: string, inner: string) => {
+  const re = new RegExp(`<${tag}([^>]*)>([\\s\\S]*?)<\\/${tag}>`, "gi");
+  const result = html.replace(re, (full, attrs: string, inner: string) => {
     const text = stripHtml(inner).trim();
     if (!text) return full;
     let slug = toSlug(text) || `section-${headings.length + 1}`;
@@ -47,9 +49,15 @@ function injectHeadingIds(html: string) {
     if (count > 0) slug = `${slug}-${count}`;
     headings.push({ id: slug, text });
     if (/\bid=/.test(attrs)) return full;
-    return `<h2${attrs} id="${slug}">${inner}</h2>`;
+    return `<${tag}${attrs} id="${slug}">${inner}</${tag}>`;
   });
   return { html: result, headings };
+}
+
+function injectHeadingIds(html: string) {
+  const h2Result = injectHeadingIdsForTag(html, "h2");
+  if (h2Result.headings.length > 0) return h2Result;
+  return injectHeadingIdsForTag(html, "h3");
 }
 
 export default function BlogDetailClient({ post, related, popular = [] }: { post: BlogPost; related: BlogPost[]; popular?: BlogPost[] }) {
@@ -87,7 +95,7 @@ export default function BlogDetailClient({ post, related, popular = [] }: { post
         .blog-content p { margin: 0.9rem 0; }
         .blog-content h1 { font-size: 32px; font-weight: 900; color: #06301B; margin: 2rem 0 1rem; line-height: 1.3; }
         .blog-content h2 { font-size: 26px; font-weight: 800; color: #06301B; margin: 1.75rem 0 0.9rem; line-height: 1.35; scroll-margin-top: 100px; }
-        .blog-content h3 { font-size: 21px; font-weight: 700; color: #06301B; margin: 1.5rem 0 0.75rem; }
+        .blog-content h3 { font-size: 21px; font-weight: 700; color: #06301B; margin: 1.5rem 0 0.75rem; scroll-margin-top: 100px; }
         .blog-content h4 { font-size: 18px; font-weight: 700; color: #06301B; margin: 1.25rem 0 0.6rem; }
         .blog-content ul { padding-left: 1.4rem; margin: 1rem 0; list-style: disc; }
         .blog-content ol { padding-left: 1.4rem; margin: 1rem 0; list-style: decimal; }
@@ -233,7 +241,11 @@ export default function BlogDetailClient({ post, related, popular = [] }: { post
           }}
         />
         <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[220px_minmax(0,1fr)_280px] lg:items-start">
+          {/* items mặc định (stretch) — KHÔNG đặt items-start: cột mục lục/sidebar
+              cần cao bằng cả hàng grid (= cột nội dung) thì position: sticky bên
+              trong mới có đủ "quãng đường" để bám khi cuộn; items-start co cột
+              đó lại đúng bằng chiều cao nội dung của nó nên sticky không chạy. */}
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[220px_minmax(0,1fr)_280px]">
             {/* ─── Mục lục ─── */}
             {headings.length > 0 && (
               <aside className="hidden lg:block">
