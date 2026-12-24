@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowLeft, CalendarDays, Eye, User, Clock, Sparkles, ListTree, TrendingUp, Phone } from "lucide-react";
+import type { SVGProps } from "react";
 import type { BlogPost } from "@/lib/db";
 import { TAG_COLOR, DEFAULT_TAG_COLOR } from "@/lib/blog-tags";
 import { Particles, BLOG_DECOR_KEYFRAMES } from "./Decor";
@@ -54,6 +55,17 @@ function injectHeadingIdsForTag(html: string, tag: "h2" | "h3") {
   return { html: result, headings };
 }
 
+function ZaloGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor" />
+      <text x="12" y="15.5" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#06301B" fontFamily="Arial, sans-serif">
+        Zalo
+      </text>
+    </svg>
+  );
+}
+
 function injectHeadingIds(html: string) {
   const h2Result = injectHeadingIdsForTag(html, "h2");
   if (h2Result.headings.length > 0) return h2Result;
@@ -92,7 +104,7 @@ export default function BlogDetailClient({ post, related, popular = [] }: { post
         }
         .detail-cta-btn:hover::after { animation: blog-shine 0.65s ease forwards; }
         .blog-content { line-height: 1.85; color: #4b5563; font-size: 17px; }
-        .blog-content p { margin: 0.9rem 0; }
+        .blog-content p { margin: 0.9rem 0; text-align: justify; }
         .blog-content h1 { font-size: 32px; font-weight: 900; color: #06301B; margin: 2rem 0 1rem; line-height: 1.3; }
         .blog-content h2 { font-size: 26px; font-weight: 800; color: #06301B; margin: 1.75rem 0 0.9rem; line-height: 1.35; scroll-margin-top: 100px; }
         .blog-content h3 { font-size: 21px; font-weight: 700; color: #06301B; margin: 1.5rem 0 0.75rem; scroll-margin-top: 100px; }
@@ -351,18 +363,51 @@ export default function BlogDetailClient({ post, related, popular = [] }: { post
                   </div>
                 )}
 
+                {/* Ảnh minh hoạ riêng, chữ đè lên trên */}
+                <Link
+                  href="/san-pham"
+                  className="group relative block h-56 w-full overflow-hidden rounded-2xl"
+                >
+                  <Image
+                    src="/images/banana/banana-plantation-aerial.jpg"
+                    alt="Nông trại chuối xuất khẩu Unifarm"
+                    fill
+                    sizes="280px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0" style={{ background: "linear-gradient(0deg, rgba(6,48,27,0.9) 0%, rgba(6,48,27,0.15) 65%)" }} />
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <p className="text-[15px] font-bold leading-snug text-white">
+                      Chuỗi sản xuất chuối xuất khẩu Unifarm
+                    </p>
+                    <p className="mt-1 text-[11px] font-medium text-white/70">Khám phá sản phẩm →</p>
+                  </div>
+                </Link>
+
+                {/* Liên hệ — tách riêng */}
                 <div className="rounded-2xl p-5 text-white" style={{ background: "linear-gradient(135deg, #06301B, #0B7A0B)" }}>
                   <p className="mb-2 text-sm font-bold">Cần tư vấn thêm?</p>
                   <p className="mb-4 text-[12px] leading-relaxed text-white/70">
                     Liên hệ Unifarm để được hỗ trợ về sản phẩm và cơ hội hợp tác xuất khẩu.
                   </p>
-                  <a
-                    href="tel:+840833780126"
-                    className="flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-bold transition hover:bg-white/20"
-                    style={{ background: "rgba(255,255,255,0.12)" }}
-                  >
-                    <Phone className="h-4 w-4" /> 0833 780 126
-                  </a>
+                  <div className="flex flex-col gap-2">
+                    <a
+                      href="tel:+840833780126"
+                      className="flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-bold transition hover:bg-white/20"
+                      style={{ background: "rgba(255,255,255,0.12)" }}
+                    >
+                      <Phone className="h-4 w-4" /> 0833 780 126
+                    </a>
+                    <a
+                      href="https://zalo.me/0833780126"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-bold text-[#06301B] transition hover:bg-white/90"
+                      style={{ background: "#fff" }}
+                    >
+                      <ZaloGlyph className="h-4 w-4" /> Chat Zalo
+                    </a>
+                  </div>
                 </div>
               </div>
             </aside>
