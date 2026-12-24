@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search, CheckCircle2, AlertTriangle, XCircle } from "lucide-react";
-import { computeSeoScore, type SeoCheckStatus } from "@/lib/seo-score";
+import { computeSeoScore, type SeoCheckStatus, type SeoSection } from "@/lib/seo-score";
+import { siteConfig } from "@/config/site";
 import { Card, Field, inputClass } from "@/components/admin/ui";
 
 const STATUS_ICON: Record<SeoCheckStatus, typeof CheckCircle2> = {
@@ -21,22 +22,85 @@ const GRADE_LABEL: Record<SeoCheckStatus, string> = {
   bad: "Kém",
 };
 
+function SeoSectionBlock({ title, icon, result }: { title: string; icon: React.ReactNode; result: SeoSection }) {
+  return (
+    <div>
+      <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
+        {icon} {title}
+      </p>
+      <div className="mb-4 flex items-center gap-3">
+        <div
+          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-base font-black text-white"
+          style={{ background: STATUS_COLOR[result.grade] }}
+        >
+          {result.score}
+        </div>
+        <p className="text-sm font-bold" style={{ color: STATUS_COLOR[result.grade] }}>
+          {GRADE_LABEL[result.grade]}
+        </p>
+      </div>
+      <ul className="space-y-2.5">
+        {result.checks.map((check) => {
+          const Icon = STATUS_ICON[check.status];
+          return (
+            <li key={check.id} className="flex items-start gap-2.5 text-[13px]">
+              <Icon size={16} className="mt-0.5 shrink-0" style={{ color: STATUS_COLOR[check.status] }} />
+              <div>
+                <p className="font-semibold text-gray-700">{check.label}</p>
+                <p className="text-gray-400">{check.message}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 export function SeoScoreCard({
   title,
   excerpt,
   content,
   focusKeyword,
   onFocusKeywordChange,
+  currentPostId,
 }: {
   title: string;
   excerpt: string;
   content: string;
   focusKeyword: string;
   onFocusKeywordChange: (value: string) => void;
+  currentPostId?: string;
 }) {
+  const [otherPosts, setOtherPosts] = useState<{ id: string; title: string }[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/blogs")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled && Array.isArray(data.posts)) {
+          setOtherPosts(data.posts.map((p: { id: string; title: string }) => ({ id: p.id, title: p.title })));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const result = useMemo(
-    () => computeSeoScore({ title, excerpt, content, focusKeyword }),
-    [title, excerpt, content, focusKeyword]
+    () =>
+      computeSeoScore({
+        title,
+        excerpt,
+        content,
+        focusKeyword,
+        siteUrl: siteConfig.url,
+        otherPosts,
+        currentPostId,
+      }),
+    [title, excerpt, content, focusKeyword, otherPosts, currentPostId]
   );
 
   return (
@@ -55,36 +119,7 @@ export function SeoScoreCard({
       </Field>
 
       {focusKeyword.trim() ? (
-        <div>
-          <div className="mb-4 flex items-center gap-3">
-            <div
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-base font-black text-white"
-              style={{ background: STATUS_COLOR[result.grade] }}
-            >
-              {result.score}
-            </div>
-            <div>
-              <p className="text-sm font-bold" style={{ color: STATUS_COLOR[result.grade] }}>
-                {GRADE_LABEL[result.grade]}
-              </p>
-              <p className="text-xs text-gray-400">Điểm SEO dựa trên từ khoá đã nhập</p>
-            </div>
-          </div>
-          <ul className="space-y-2.5">
-            {result.checks.map((check) => {
-              const Icon = STATUS_ICON[check.status];
-              return (
-                <li key={check.id} className="flex items-start gap-2.5 text-[13px]">
-                  <Icon size={16} className="mt-0.5 shrink-0" style={{ color: STATUS_COLOR[check.status] }} />
-                  <div>
-                    <p className="font-semibold text-gray-700">{check.label}</p>
-                    <p className="text-gray-400">{check.message}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <SeoSectionBlock title="Phân tích SEO" icon={<Search size={13} />} result={result.seo} />
       ) : (
         <p className="text-sm text-gray-400">Nhập từ khoá chính ở trên để xem điểm SEO.</p>
       )}

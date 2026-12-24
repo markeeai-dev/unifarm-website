@@ -195,6 +195,7 @@ export default function BlogForm({ post }: { post?: BlogPost }) {
         content={values.content}
         focusKeyword={focusKeyword}
         onFocusKeywordChange={setFocusKeyword}
+        currentPostId={post?.id}
       />
 
       <Card
@@ -202,10 +203,19 @@ export default function BlogForm({ post }: { post?: BlogPost }) {
         title="Xem trước trên website"
         hint="Đúng giao diện sẽ hiển thị ở trang chi tiết bài viết — kiểm tra kỹ trước khi lưu/đăng để tránh phải sửa lại sau khi lên trang chính."
       >
-        <div className="max-h-[80vh] overflow-y-auto rounded-xl border border-dashed border-[#06301B]/15 bg-neutral-50">
-          <LanguageProvider>
-            <BlogDetailClient post={previewPost} related={[]} />
-          </LanguageProvider>
+        {/* min-w-[1280px]: layout bài viết dùng breakpoint "lg" (≥1024px) của
+            Tailwind, vốn tính theo bề rộng CỬA SỔ TRÌNH DUYỆT chứ không phải
+            bề rộng khung xem trước này — nếu không ép khung này rộng tối
+            thiểu hơn breakpoint đó, trên máy có cửa sổ ≥1024px, layout 3 cột
+            (mục lục/nội dung/sidebar) vẫn kích hoạt nhưng bị nhồi vào khung
+            hẹp, khiến cột nội dung ở giữa bị bóp còn vài chục px (chữ xuống
+            dòng từng từ một) dù trang thật không hề bị vậy. */}
+        <div className="max-h-[80vh] overflow-x-auto overflow-y-auto rounded-xl border border-dashed border-[#06301B]/15 bg-neutral-50">
+          <div className="min-w-[1280px]">
+            <LanguageProvider>
+              <BlogDetailClient post={previewPost} related={[]} />
+            </LanguageProvider>
+          </div>
         </div>
       </Card>
 

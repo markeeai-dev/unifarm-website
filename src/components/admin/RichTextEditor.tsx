@@ -1028,6 +1028,33 @@ function Toolbar({ editor, uploadUrl, accentColor }: { editor: Editor; uploadUrl
 }
 
 // ── Main export ───────────────────────────────────────────────
+// Dán nội dung từ Google Docs/Word mang theo font-family/font-size/color cố
+// định trong từng thẻ <span style="...">, đè lên toàn bộ CSS định kiểu chữ
+// của site (.blog-content) — bài dán vào sẽ hiện font Times New Roman, cỡ
+// chữ, màu khác hẳn các bài gõ tay bình thường. Dọn các thuộc tính kiểu chữ
+// này ngay khi dán, chỉ giữ lại cấu trúc (đậm/nghiêng/gạch chân/link/bảng...)
+// — không đụng tới font-weight vì Tiptap còn dùng nó để nhận diện chữ đậm
+// ở những đoạn dán chỉ có style, không có thẻ <strong>/<b>.
+function sanitizePastedHtml(html: string): string {
+  return html.replace(/ style="([^"]*)"/gi, (full, styleContent: string) => {
+    // Bỏ thực thể &quot; (vd. font-family: &quot;Times New Roman&quot;, serif)
+    // TRƯỚC khi tách theo dấu ";" — dấu ";" nằm trong chính &quot; nếu không
+    // sẽ bị hiểu nhầm là ranh giới giữa 2 thuộc tính CSS, cắt đứt tên thuộc
+    // tính "font-family:" khỏi phần giá trị của nó khiến bộ lọc bên dưới
+    // không còn nhận ra để loại bỏ.
+    const kept = styleContent
+      .replace(/&quot;|&#34;/gi, "")
+      .split(";")
+      .map((rule) => rule.trim())
+      .filter(Boolean)
+      // Mảnh không có dấu ":" không phải 1 khai báo CSS hợp lệ (vd. phần giá
+      // trị còn sót của 1 thuộc tính đã bị cắt đứt) — loại luôn cho chắc.
+      .filter((rule) => rule.includes(":"))
+      .filter((rule) => !/^(font-family|font-size|color|line-height|letter-spacing|text-indent)\s*:/i.test(rule));
+    return kept.length > 0 ? ` style="${kept.join("; ")}"` : "";
+  });
+}
+
 export default function RichTextEditor({ value, onChange, placeholder = "Nhập nội dung...", minHeight = 200, label, hint, required }: RichTextEditorProps) {
   const [charCount, setCharCount] = useState(0);
   const [isFocused, setIsFocused] = useState(false);
@@ -1078,6 +1105,7 @@ export default function RichTextEditor({ value, onChange, placeholder = "Nhập 
         autocapitalize: "off",
         style: `min-height:${minHeight}px;max-height:calc(100vh - 200px);overflow-y:auto;padding:16px 18px;outline:none;font-size:14.5px;line-height:1.75;color:#0f172a;`,
       },
+      transformPastedHTML: (html) => sanitizePastedHtml(html),
     },
   });
 
